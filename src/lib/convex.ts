@@ -7,7 +7,11 @@ import type { FunctionReference } from "convex/server";
  * Falls back gracefully (with a visible banner) when VITE_CONVEX_URL is not set.
  */
 
-export const CONVEX_URL: string = (import.meta.env.VITE_CONVEX_URL as string) ?? "";
+/** The deployment URL is public (not a secret), so it ships as a default and
+ * stays correct in every build context — CI, Cloudflare Pages, local shells —
+ * while VITE_CONVEX_URL can still override it for other deployments. */
+export const CONVEX_URL: string =
+	(import.meta.env.VITE_CONVEX_URL as string) || "https://brave-bullfrog-719.eu-west-1.convex.cloud";
 export const convexReady = /^https?:\/\/.+/.test(CONVEX_URL) && !CONVEX_URL.includes("not-configured");
 
 const ANY: any = anyApi;
