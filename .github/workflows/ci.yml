@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type & component check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Verify build output
+        run: npm run verify:build
+        env:
+          VITE_CONVEX_URL: https://brave-bullfrog-719.eu-west-1.convex.cloud
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-build
+          path: build/
+          retention-days: 3
+
+  backend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Convex typecheck
+        run: npx convex check

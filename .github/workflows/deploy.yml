@@ -1,0 +1,37 @@
+name: Production deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_CONVEX_URL: https://brave-bullfrog-719.eu-west-1.convex.cloud
+      - name: Deploy Convex functions
+        run: npx convex deploy --yes
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      - name: Deploy Cloudflare Pages (production branch master)
+        run: npx wrangler pages deploy build --project-name guruai --branch master --commit-dirty true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Production health probe
+        run: |
+          set -e
+          echo "Probing https://guruai.ewinproject.org ..."
+          curl -fsS -o /dev/null -w "site: %{http_code}\n" https://guruai.ewinproject.org/
+          curl -fsS -o /dev/null -w "manifest: %{http_code}\n" https://guruai.ewinproject.org/manifest.webmanifest
+          curl -fsS -o /dev/null -w "convex-site: %{http_code}\n" https://brave-bullfrog-719.eu-west-1.convex.site/health || \
+            echo "::warning::Convex backend health failed (plan limits?)"

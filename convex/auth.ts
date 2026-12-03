@@ -138,15 +138,18 @@ async function loginCore(ctx: any, rawEmail: string, password: string): Promise<
 	// Bootstrap the configured super-admin on first password sign-in. Other
 	// unknown emails fall through to the E-WIN Hub check below.
 	if (!user && envAdmin) {
+		// The founder is the super admin: provision with the full public identity.
+		const founderName =
+			email === adminEmail ? "Omale Danjuma Ogale — Founder · AI Consultant · Agentic Business Strategist" : "Super Admin";
 		const userId = await ctx.runMutation(internal.authInternal.ensurePasswordUser, {
 			email,
-			name: "Super Admin",
+			name: founderName,
 			role: "admin",
 			passwordHash: await hashPassword(password)
 		});
 		const token = await createSession(ctx, userId, "admin");
 		await attachReferral(ctx, userId);
-		return { token, account: { email, name: "Super Admin", role: "admin", provider: "password" } };
+		return { token, account: { email, name: founderName, role: "admin", provider: "password" } };
 	}
 
 	if (user?.status === "suspended" || user?.status === "deleted") {

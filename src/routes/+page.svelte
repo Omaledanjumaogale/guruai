@@ -239,6 +239,37 @@
 		</div>
 	</section>
 
+	<section id="referral" class="py-14 sm:py-20" aria-labelledby="referral-title">
+		<div class="marketing-wrap">
+			<div class="relative overflow-hidden rounded-[24px] border border-[var(--green)]/30 bg-gradient-to-br from-[var(--green-soft)] via-transparent to-transparent p-6 sm:p-10">
+				<div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+					<div>
+						<p class="eyebrow text-[var(--green)]">E-WIN ecosystem · Referrals</p>
+						<h2 id="referral-title" class="section-title mt-3">Earn 25% of every payment your team makes.</h2>
+						<p class="mt-4 max-w-lg text-[13.5px] leading-relaxed text-[var(--muted)]">
+							Every Guru AI account carries a permanent referral code and a unique E-WIN ID. Share your link, and
+							<strong class="text-[var(--ink)]">25% of every payment</strong> anyone you refer makes — every renewal included —
+							credits your earnings wallet automatically, across Guru AI and the wider E-WIN platform.
+						</p>
+						<div class="mt-6 flex flex-wrap gap-2">
+							<a href="/wallet" class="guru-btn guru-btn-mint">Open your earnings wallet</a>
+							<a href="/login" class="guru-btn guru-btn-ghost">Create an account</a>
+						</div>
+					</div>
+					<ol class="grid gap-3 sm:grid-cols-3">
+						{#each [{ n: "1", t: "Share your link", c: "Your permanent CB- code and E-WIN ID are ready the moment you join." }, { n: "2", t: "They join through it", c: "The referral locks in at signup — first link wins, forever." }, { n: "3", t: "Earn on every payment", c: "25% lands in your wallet automatically — renewals included." }] as step (step.n)}
+							<li class="guru-card p-4">
+								<span class="grid h-7 w-7 place-items-center rounded-full bg-[var(--green-soft)] text-[11px] font-extrabold text-[var(--green)]">{step.n}</span>
+								<h3 class="mt-2.5 text-[12.5px] font-bold text-[var(--ink)]">{step.t}</h3>
+								<p class="mt-1 text-[11px] leading-relaxed text-[var(--muted)]">{step.c}</p>
+							</li>
+						{/each}
+					</ol>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<section id="trust" class="py-16 sm:py-24" aria-labelledby="trust-title">
 		<div class="marketing-wrap">
 			<div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">

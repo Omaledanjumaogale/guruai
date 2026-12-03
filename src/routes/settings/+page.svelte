@@ -66,7 +66,7 @@
 
 <PageHeader title="Settings" blurb="Your account, this workspace, the installed app and the deployment behind it." />
 
-<div class="grid gap-4 lg:grid-cols-2">
+<div class="grid gap-4 lg:grid-cols-2 [&>div]:min-w-0">
 	<div class="guru-card p-5">
 		<h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">Account</h2>
 		{#if $session}
@@ -136,11 +136,11 @@
 
 	<div class="guru-card p-5 lg:col-span-2">
 		<h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">Install & deploy yourself</h2>
-		<div class="grid gap-3 md:grid-cols-2">
+		<div class="grid gap-3 md:grid-cols-2 [&>div]:min-w-0">
 			{#each installSteps as step (step.label)}
-				<div class="rounded-lg border border-indigo-500/15 bg-ink-950/60 p-3">
+				<div class="min-w-0 rounded-lg border border-indigo-500/15 bg-ink-950/60 p-3">
 					<div class="mb-2 flex items-center justify-between"><p class="text-xs font-semibold text-slate-300">{step.label}</p><CopyButton text={step.code} /></div>
-					<pre class="overflow-x-auto rounded-lg border border-white/10 bg-[#08080b] px-3 py-2.5 font-mono text-[11.5px] leading-relaxed text-cyan-100">{step.code}</pre>
+					<pre class="w-full max-w-full overflow-x-auto rounded-lg border border-white/10 bg-[#08080b] px-3 py-2.5 font-mono text-[11.5px] leading-relaxed text-cyan-100">{step.code}</pre>
 				</div>
 			{/each}
 		</div>

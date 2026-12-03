@@ -60,6 +60,13 @@
 		if (acc) goto(next, { replaceState: true });
 	});
 
+	// Ecosystem links land here as /signup?ref=… or /auth/register?ref=… with
+	// mode=signup — honour both without breaking plain /login entry.
+	$effect(() => {
+		const wantsSignup = page.url.searchParams.get("mode") === "signup";
+		if (wantsSignup && mode !== "signup") switchMode("signup");
+	});
+
 	function switchMode(m: Mode) {
 		mode = m;
 		error = "";

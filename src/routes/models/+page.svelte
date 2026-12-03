@@ -32,17 +32,17 @@
 	<button class="guru-btn guru-btn-ghost" onclick={clearRules}>Reset to auto-fit</button>
 </PageHeader>
 
-<div class="grid gap-4 lg:grid-cols-2">
+<div class="grid gap-4 lg:grid-cols-2 [&>section]:min-w-0">
 	<section class="guru-card p-5">
 		<h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-400">Routing rules</h2>
 		<div class="space-y-3">
 			{#each TASK_TYPES as t (t.id)}
 				{@const rule = (rules as any[]).find((r) => r.task === t.id)}
 				<div class="flex flex-wrap items-center gap-2 rounded-lg bg-ink-850/60 p-2.5">
-					<span class="min-w-40 text-sm text-slate-200">{t.label}</span>
+					<span class="min-w-28 max-w-full truncate text-sm text-slate-200">{t.label}</span>
 					<span class="text-[10px] uppercase text-slate-500">{rule ? "rule" : "auto"}</span>
 					<select
-						class="guru-input !w-auto !py-1 text-xs"
+						class="guru-input !w-auto !max-w-full !min-w-0 !py-1 text-xs"
 						value={rule ? `${rule.provider}|${rule.model}` : ""}
 						onchange={(e) => {
 							const [p, m] = e.currentTarget.value.split("|");

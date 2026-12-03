@@ -1,0 +1,25 @@
+name: Production health (cron)
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe production
+        run: |
+          set -e
+          code_site=$(curl -sS -o /dev/null -w "%{http_code}" https://guruai.ewinproject.org/)
+          code_manifest=$(curl -sS -o /dev/null -w "%{http_code}" https://guruai.ewinproject.org/manifest.webmanifest)
+          code_backend=$(curl -sS -o /dev/null -w "%{http_code}" https://brave-bullfrog-719.eu-west-1.convex.site/health || true)
+          echo "site=$code_site manifest=$code_manifest backend=$code_backend"
+          if [ "$code_site" != "200" ] || [ "$code_manifest" != "200" ]; then
+            echo "::error::Production front-end unhealthy"
+            exit 1
+          fi
+          if [ "$code_backend" != "200" ]; then
+            echo "::warning::Convex backend unhealthy (check plan limits)"
+          fi

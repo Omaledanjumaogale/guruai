@@ -329,7 +329,8 @@ html[data-theme="light"] .guru-btn {
 }
 .guru-btn:disabled { opacity: 0.48; cursor: not-allowed; }
 .guru-btn-primary {
-	background: var(--accent);
+	/* accent-strong keeps white label text at ≥4.5:1 on both themes */
+	background: var(--accent-strong);
 	color: #fff !important;
 	box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 26%, transparent);
 }
