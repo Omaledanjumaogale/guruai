@@ -125,8 +125,34 @@ export async function disconnectEwinIdentity(token: string): Promise<void> {
 export async function registerAccount(email: string, password: string, name?: string): Promise<Account> {
 	authError.set("");
 	const { ax } = await import("./convex");
-	const res = await ax<{ token: string; account: Account }>("auth.register", { email: email.trim(), password, name });
+	const ref = takeCapturedRef();
+	const res = await ax<{ token: string; account: Account }>("auth.register", {
+		email: email.trim(),
+		password,
+		name,
+		ref
+	});
 	return storeSession(res);
+}
+
+/* ------------------------------------------------ referral capture ---- */
+const REF_KEY = "guru.ref.code";
+
+/** First visit wins: persist `?ref=CB-…` from any entry link. */
+export function captureRefFromUrl(): string | null {
+	if (typeof window === "undefined") return null;
+	const raw = new URLSearchParams(window.location.search).get("ref")?.trim().toUpperCase() ?? "";
+	const fromStore = localStorage.getItem(REF_KEY) ?? "";
+	const code = raw || fromStore;
+	if (raw && /^CB-[A-Z2-9]{8}$/.test(raw)) localStorage.setItem(REF_KEY, raw);
+	return /^CB-[A-Z2-9]{8}$/.test(code) ? code : null;
+}
+
+/** Clear the captured code after it has been attached at signup. */
+export function takeCapturedRef(): string | undefined {
+	const code = localStorage.getItem(REF_KEY) ?? "";
+	localStorage.removeItem(REF_KEY);
+	return /^CB-[A-Z2-9]{8}$/.test(code) ? code : undefined;
 }
 
 /** Super-admin sign-in (requires the configured admin account). */

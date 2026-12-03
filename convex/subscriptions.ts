@@ -4,6 +4,8 @@ import { authorize, isSuperAdmin, resolveSession } from "./authz";
 import { effectivePlan } from "./entitlements";
 import { record } from "./audit";
 import { pushNotification } from "./notify";
+import { PLAN_NAIRA } from "./referrals";
+import { internal } from "./_generated/api";
 
 /** Plan catalogue with the entitlements each plan unlocks. */
 export const plans = query({
@@ -74,6 +76,21 @@ export const grant = mutation({
 			body: `Your workspace plan is now ${plan.name}. ${plan.description}`,
 			href: "/subscription"
 		});
+		// Continuous 25% compensation: every plan activation is a settled
+		// payment that fires the referral engine. Idempotent per receipt.
+		const price = PLAN_NAIRA[planKey] ?? 0;
+		if (price > 0) {
+			try {
+				await ctx.runMutation(internal.referrals.recordPaymentInternal, {
+					receiptId: `plan-${planKey}-${target._id}-${now}`,
+					payerId: target._id,
+					amountNaira: price,
+					memo: `${plan.name} plan activation`
+				});
+			} catch {
+				// Referral bookkeeping must never fail the member's plan change.
+			}
+		}
 		return { planKey, email: target.email };
 	}
 });

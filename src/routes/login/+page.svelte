@@ -13,6 +13,7 @@
 		registerAccount,
 		startOAuth
 	} from "$lib/auth";
+	import { captureRefFromUrl } from "$lib/auth";
 	import { convexReady, mx } from "$lib/convex";
 	import { toastOk } from "$lib/stores";
 
@@ -27,6 +28,25 @@
 	let error = $state("");
 	let showPassword = $state(false);
 	let hubRetry = $state(false);
+	// Referral banner state — captured from ?ref= on any entry link (first visit wins).
+	let refCode = $state<string | null>(null);
+	let refName = $state<string | null>(null);
+	let refChecked = $state(false);
+
+	$effect(() => {
+		const code = captureRefFromUrl();
+		refCode = code;
+		if (!code) {
+			refChecked = true;
+			return;
+		}
+		(async () => {
+			const { qq } = await import("$lib/convex");
+			const res = await qq<{ code: string; name: string } | null>("referrals.previewRef", { refCode: code });
+			refName = res?.name ?? null;
+			refChecked = true;
+		})();
+	});
 
 	const next = $derived(page.url.searchParams.get("next") ?? "/home");
 	const acc = $derived($account);
@@ -72,7 +92,7 @@
 				toastOk("Welcome back to Guru AI");
 			} else {
 				await registerAccount(email, password, name);
-				toastOk("Your Guru AI account is ready");
+				toastOk(refCode ? "Account created — your referral link is locked in" : "Your Guru AI account is ready");
 			}
 			await finish();
 		} catch (err) {
@@ -224,6 +244,12 @@
 							required
 						/>
 					</div>
+					{#if refCode && refChecked}
+						<div class="mt-1 flex items-start gap-2 rounded-lg border border-[var(--green)]/30 bg-[var(--green-soft)] px-3 py-2 text-[11px] text-[var(--green)]" role="status">
+							<svg class="mt-0.5 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7" /></svg>
+							<span>Referred by <strong>{refName ?? refCode}</strong> ({refCode}) — they earn 25% of every payment you make here.</span>
+						</div>
+					{/if}
 					<div>
 						<div class="flex items-center justify-between">
 							<label class="guru-label" for="password">Password</label>

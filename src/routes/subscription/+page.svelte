@@ -14,6 +14,24 @@
 	const canManage = $derived(can(me, "subscription.manage"));
 	const S_overview = $derived($session && canManage ? gq<any>("subscriptions.overview", { token: $session }) : null);
 	const overview = $derived(S_overview ? $S_overview : null);
+	const S_wallet = $derived($session ? gq<any>("referrals.wallet", { token: $session }) : null);
+	const wallet = $derived(S_wallet ? $S_wallet : null);
+	const S_payouts = $derived($session && canManage ? gq<any[]>("referrals.pendingPayouts", { token: $session }) : null);
+	const payouts = $derived(S_payouts ? ($S_payouts ?? []) : null);
+	const naira = (n: number) => `₦${(n ?? 0).toLocaleString("en-NG")}`;
+
+	async function settle(id: string) {
+		if (!$session || busy) return;
+		busy = `payout:${id}`;
+		try {
+			await mx("referrals.settlePayout", { token: $session, payoutId: id });
+			toastOk("Payout marked as fulfilled to the member's E-WIN wallet.");
+		} catch (error) {
+			toastErr(error);
+		} finally {
+			busy = "";
+		}
+	}
 
 	let grantEmail = $state("");
 	let grantPlan = $state("pro");
@@ -171,3 +189,41 @@
 		</div>
 	</section>
 {/if}
+
+<!-- Referrals & earnings -->
+<section class="mt-8" aria-labelledby="referrals-title">
+	<h2 id="referrals-title" class="text-sm font-semibold uppercase tracking-wider text-[var(--ink-soft)]">Referrals & earnings</h2>
+	{#if wallet && wallet.refCode}
+	<div class="mt-3 grid gap-4 md:grid-cols-3">
+		<div class="guru-card p-5">
+			<p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Available balance</p>
+			<p class="mt-1 text-2xl font-extrabold text-[var(--ink)]">{naira(wallet.balanceNaira)}</p>
+			<p class="mt-1 text-[11px] text-[var(--muted)]">{naira(wallet.lifetimeNaira)} lifetime · {wallet.downlineCount} downline</p>
+			<a class="guru-btn guru-btn-primary mt-3" href="/wallet">Open earnings wallet</a>
+		</div>
+		<div class="guru-card p-5 md:col-span-2">
+			<p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Your permanent referral link</p>
+			<code class="mt-2 block break-all rounded-md bg-[var(--surface-2)] px-2 py-1.5 font-mono text-[12px] text-[var(--ink)]">{wallet.refLink}</code>
+			<p class="mt-2 text-[11px] leading-relaxed text-[var(--muted)]">
+				Share it and earn <strong class="text-[var(--green)]">25% of every payment</strong> your downline makes — automatically, every renewal, credited to your wallet.
+			</p>
+		</div>
+	</div>
+	{/if}
+	{#if canManage && payouts && payouts.length > 0}
+	<div class="guru-card mt-4 p-5">
+		<h3 class="text-sm font-semibold text-[var(--ink)]">Payout queue (admin)</h3>
+		<ul class="mt-3 divide-y divide-[var(--line)]">
+			{#each payouts as payout (payout.id)}
+				<li class="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
+					<span class="min-w-0 truncate"><strong class="text-[var(--ink)]">{payout.email}</strong> <span class="text-[var(--muted)]">{payout.ewinId}</span></span>
+					<span class="font-semibold text-[var(--ink)]">{naira(payout.amountNaira)}</span>
+					<button class="guru-btn guru-btn-ghost !px-2.5 !py-1 !text-[11px]" onclick={() => settle(payout.id)} disabled={busy === `payout:${payout.id}`}>
+						{busy === `payout:${payout.id}` ? "Settling…" : "Mark fulfilled"}
+					</button>
+				</li>
+			{/each}
+		</ul>
+	</div>
+	{/if}
+</section>

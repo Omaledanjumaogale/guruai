@@ -362,12 +362,71 @@ export default defineSchema({
 		hubId: v.optional(v.string()),
 		hubEmail: v.optional(v.string()),
 		hubLinkedAt: v.optional(v.number()),
+		/** Permanent E-WIN identity + referral code, derived once from the user id. */
+		ewinId: v.optional(v.string()),
+		refCode: v.optional(v.string()),
 		createdAt: v.number(),
 		lastLoginAt: v.number()
 	})
 		.index("by_email", ["email"])
 		.index("by_external", ["provider", "externalId"])
-		.index("by_hub", ["hubId"]),
+		.index("by_hub", ["hubId"])
+		.index("by_refcode", ["refCode"]),
+
+	// ------------------------------------------------------------ referrals ----
+	// Downline book: first referrer wins; the link survives device changes.
+	referralLinks: defineTable({
+		code: v.string(),
+		referrerId: v.id("users"),
+		downlineId: v.id("users"),
+		createdAt: v.number()
+	})
+		.index("by_code", ["code"])
+		.index("by_referrer", ["referrerId"])
+		.index("by_downline", ["downlineId"]),
+
+	// Earnings ledger. Every movement is a row; credits are idempotent per receipt.
+	referralLedger: defineTable({
+		userId: v.id("users"),
+		direction: v.string(), // "credit" | "debit"
+		amountNaira: v.number(),
+		receiptId: v.optional(v.string()), // idempotency key for credits
+		memo: v.string(),
+		createdAt: v.number()
+	})
+		.index("by_user", ["userId"])
+		.index("by_receipt", ["receiptId"]),
+
+	// Aggregate wallet per member (kept in step with the ledger).
+	referralWallets: defineTable({
+		userId: v.id("users"),
+		balanceNaira: v.number(),
+		lifetimeNaira: v.number(),
+		updatedAt: v.number()
+	})
+		.index("by_user", ["userId"]),
+
+	// Payout requests: balance moves to pending, fulfilled to the E-WIN central wallet.
+	referralPayouts: defineTable({
+		userId: v.id("users"),
+		amountNaira: v.number(),
+		status: v.string(), // "pending" | "paid"
+		requestedAt: v.number(),
+		processedAt: v.optional(v.number()),
+		note: v.optional(v.string())
+	})
+		.index("by_user", ["userId"])
+		.index("by_status", ["status"]),
+
+	// Permanent payment receipts: every settled payment fires the referral engine.
+	paymentReceipts: defineTable({
+		receiptId: v.string(),
+		payerId: v.id("users"),
+		amountNaira: v.number(),
+		memo: v.optional(v.string()),
+		createdAt: v.number()
+	})
+		.index("by_receipt", ["receiptId"]),
 
 	// Opaque server sessions; the browser holds only the raw token.
 	sessions: defineTable({

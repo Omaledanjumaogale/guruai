@@ -43,6 +43,7 @@ export const NAV: NavItem[] = [
 	{ href: "/admin", label: "Admin Console", icon: "admin", group: "Organization", blurb: "Accounts, approvals, broadcasts, audit", authOnly: true, permission: "admin.users.read" },
 
 	{ href: "/profile", label: "Profile", icon: "profile", group: "Account", blurb: "Your name, photo and public details", authOnly: true },
+	{ href: "/wallet", label: "Wallet", icon: "wallet", group: "Account", blurb: "Referral earnings, E-WIN ID and payouts", authOnly: true },
 	{ href: "/roles", label: "Roles & Access", icon: "roles", group: "Account", blurb: "Request roles and see your permissions", authOnly: true },
 	{ href: "/subscription", label: "Plan", icon: "subscription", group: "Account", blurb: "Entitlements, usage and plan history", authOnly: true },
 	{ href: "/settings", label: "Settings", icon: "settings", group: "Account", blurb: "Workspace, install, deploy and data" }

@@ -78,6 +78,7 @@ async function finishHubLogin(ctx: any, hub: HubIdentity, password: string): Pro
 		hubEmail: hub.email
 	});
 	const token = await createSession(ctx, userId, role);
+	await attachReferral(ctx, userId);
 	await ctx.runMutation(internal.audit.logInternal, {
 		actorEmail: email,
 		action: existing ? "auth.hub_synced" : "auth.hub_provisioned",
@@ -121,6 +122,7 @@ async function completeLocalLogin(
 	}
 	const name = user.name ?? email.split("@")[0];
 	const token = await createSession(ctx, user._id, role);
+	await attachReferral(ctx, user._id);
 	return { token, account: { email, name, role, provider: user.provider, hubLinked: Boolean(user.hubId), hubEmail: user.hubEmail } };
 }
 
@@ -143,6 +145,7 @@ async function loginCore(ctx: any, rawEmail: string, password: string): Promise<
 			passwordHash: await hashPassword(password)
 		});
 		const token = await createSession(ctx, userId, "admin");
+		await attachReferral(ctx, userId);
 		return { token, account: { email, name: "Super Admin", role: "admin", provider: "password" } };
 	}
 
@@ -197,8 +200,8 @@ async function loginCore(ctx: any, rawEmail: string, password: string): Promise<
 
 /** Create an email + password account. The super-admin email is promoted to admin. */
 export const register = action({
-	args: { email: v.string(), password: v.string(), name: v.optional(v.string()) },
-	handler: async (ctx, { email, password, name }) => {
+	args: { email: v.string(), password: v.string(), name: v.optional(v.string()), ref: v.optional(v.string()) },
+	handler: async (ctx, { email, password, name, ref }) => {
 		const mail = normaliseEmail(email);
 		if (!isEmail(mail)) throw new ConvexError("Enter a valid email address.");
 		if (password.length < 8) throw new ConvexError("Choose a password with at least 8 characters.");
@@ -228,9 +231,23 @@ export const register = action({
 			passwordHash: await hashPassword(password)
 		});
 		const token = await createSession(ctx, userId, role);
+		await attachReferral(ctx, userId, ref);
 		return { token, account: { email: mail, name: displayName, role, provider: "password" } };
 	}
 });
+
+/** Ensure the permanent E-WIN identity and (on signup) lock the downline link. */
+async function attachReferral(ctx: any, userId: string, ref?: string) {
+	try {
+		await ctx.runMutation(internal.referrals.ensureIdentityInternal, { userId });
+		if (ref) {
+			await ctx.runMutation(internal.referrals.attachDownlineInternal, { downlineId: userId, refCode: ref });
+		}
+	} catch {
+		// Identity bookkeeping must never block sign-in; the wallet query also
+		// lazily ensures the identity, so this self-heals on next visit.
+	}
+}
 
 /** Email + password sign-in for members and the super admin. */
 export const passwordLogin = action({

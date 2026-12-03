@@ -40,6 +40,7 @@ import type * as notifications from "../notifications.js";
 import type * as notify from "../notify.js";
 import type * as profiles from "../profiles.js";
 import type * as rbac from "../rbac.js";
+import type * as referrals from "../referrals.js";
 import type * as settings from "../settings.js";
 import type * as settingsMutations from "../settingsMutations.js";
 import type * as subscriptions from "../subscriptions.js";
@@ -89,6 +90,7 @@ declare const fullApi: ApiFromModules<{
   notify: typeof notify;
   profiles: typeof profiles;
   rbac: typeof rbac;
+  referrals: typeof referrals;
   settings: typeof settings;
   settingsMutations: typeof settingsMutations;
   subscriptions: typeof subscriptions;

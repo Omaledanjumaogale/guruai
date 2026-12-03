@@ -141,6 +141,11 @@ async function oauthCallback(providerKey: string, request: Request, ctx: any): P
 		role,
 		expiresAt: Date.now() + 14 * 24 * 3600 * 1000
 	});
+	try {
+		await ctx.runMutation(internal.referrals.ensureIdentityInternal, { userId });
+	} catch {
+		// Non-fatal: the wallet view lazily ensures identity on next visit.
+	}
 
 	return redirect(`${APP}/#auth=${sessionToken}`);
 }
