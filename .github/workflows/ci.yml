@@ -38,5 +38,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Convex typecheck
-        run: npx convex check
+      - name: Convex codegen (schema + function validation)
+        run: npx convex codegen
