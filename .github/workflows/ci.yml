@@ -40,3 +40,5 @@ jobs:
       - run: npm ci
       - name: Convex codegen (schema + function validation)
         run: npx convex codegen
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
