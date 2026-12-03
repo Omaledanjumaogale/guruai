@@ -28,7 +28,7 @@
 	}
 </script>
 
-<PageHeader title="GuruRoute" blurb="The routing engine, harmonized from Not Diamond: every task is sent to the strongest model you actually have connected.">
+<PageHeader title="🧠 Model Hub" blurb="The routing engine, harmonized from Not Diamond: every task is sent to the strongest model you actually have connected.">
 	<button class="guru-btn guru-btn-ghost" onclick={clearRules}>Reset to auto-fit</button>
 </PageHeader>
 

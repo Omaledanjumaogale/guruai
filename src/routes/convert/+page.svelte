@@ -177,7 +177,7 @@
 	}
 </script>
 
-<PageHeader title="Convert" blurb="A full conversion toolbox that runs entirely in your browser — fast, private, no uploads. Harmonized from FreeConvert." />
+<PageHeader title="💻 Convert" blurb="A full conversion toolbox that runs entirely in your browser — fast, private, no uploads. Harmonized from FreeConvert." />
 
 <div class="grid gap-4 lg:grid-cols-[240px_1fr]">
 	<nav class="guru-card h-fit p-3">

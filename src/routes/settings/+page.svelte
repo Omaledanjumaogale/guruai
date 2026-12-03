@@ -64,7 +64,7 @@
 	];
 </script>
 
-<PageHeader title="Settings" blurb="Your account, this workspace, the installed app and the deployment behind it." />
+<PageHeader title="⚙️ Settings" blurb="Your account, this workspace, the installed app and the deployment behind it." />
 
 <div class="grid gap-4 lg:grid-cols-2 [&>div]:min-w-0">
 	<div class="guru-card p-5">

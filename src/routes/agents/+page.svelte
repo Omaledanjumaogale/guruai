@@ -60,7 +60,7 @@
 	}
 </script>
 
-<PageHeader title="Agents" blurb="Chain AI steps into repeatable workflows — research → write → humanize → save. Harmonized from Lindy's agent workspace.">
+<PageHeader title="🤖 Agent roster" blurb="Chain AI steps into repeatable workflows — research → write → humanize → save. Harmonized from Lindy's agent workspace.">
 	<button class="guru-btn guru-btn-primary" onclick={() => (builderOpen = true)}>＋ New agent</button>
 </PageHeader>
 

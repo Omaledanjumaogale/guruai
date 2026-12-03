@@ -215,7 +215,7 @@
 	}
 </script>
 
-<PageHeader title="Super Admin Console" blurb="Accounts, roles, announcements, conversations and the audit trail for this deployment.">
+<PageHeader title="🛡️ Super Admin Console" blurb="Accounts, roles, announcements, conversations and the audit trail for this deployment.">
 	{#if isAdmin}<span class="guru-chip guru-chip-green">Live · {overview?.counts.accounts ?? "…"} accounts</span>{/if}
 </PageHeader>
 

@@ -68,7 +68,7 @@
 	}
 </script>
 
-<PageHeader title="Connector Vault" blurb="Every engine in Guru AI runs on keys you own. Keys are stored server-side, shown masked, and never returned to the browser.">
+<PageHeader title="🔗 Connections" blurb="Every engine in Guru AI runs on keys you own. Keys are stored server-side, shown masked, and never returned to the browser.">
 	<button class="guru-btn guru-btn-primary" onclick={() => (open = true)}>＋ Add connector</button>
 </PageHeader>
 

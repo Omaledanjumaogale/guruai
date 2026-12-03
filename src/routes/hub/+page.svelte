@@ -89,7 +89,7 @@
 	<title>E-WIN Hub · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Ecosystem" title="E-WIN Hub" blurb="One verified identity across Guru AI and the wider E-WIN ecosystem. The hub owns the credential; Guru AI keeps an opaque session and a linked local profile.">
+<PageHeader eyebrow="Ecosystem" title="🤝 E-WIN Hub" blurb="One verified identity across Guru AI and the wider E-WIN ecosystem. The hub owns the credential; Guru AI keeps an opaque session and a linked local profile.">
 	<a class="guru-btn guru-btn-ghost" href="https://ewinproject.org" target="_blank" rel="noreferrer">Open hub ↗</a>
 </PageHeader>
 

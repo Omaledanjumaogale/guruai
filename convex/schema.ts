@@ -418,6 +418,19 @@ export default defineSchema({
 		.index("by_user", ["userId"])
 		.index("by_status", ["status"]),
 
+	// Web-push subscriptions: one row per device/browser endpoint.
+	pushSubscriptions: defineTable({
+		userId: v.id("users"),
+		endpoint: v.string(),
+		p256dh: v.string(),
+		auth: v.string(),
+		device: v.optional(v.string()),
+		createdAt: v.number(),
+		lastUsedAt: v.optional(v.number())
+	})
+		.index("by_user", ["userId"])
+		.index("by_endpoint", ["endpoint"]),
+
 	// Permanent payment receipts: every settled payment fires the referral engine.
 	paymentReceipts: defineTable({
 		receiptId: v.string(),

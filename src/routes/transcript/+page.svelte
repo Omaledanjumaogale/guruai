@@ -104,7 +104,7 @@
 	);
 </script>
 
-<PageHeader title="Transcripts" blurb="YouTube video → searchable transcript with timestamps and optional AI summary. Harmonized from youtubetotranscript.com." />
+<PageHeader title="📖 Knowledge · Transcripts" blurb="YouTube video → searchable transcript with timestamps and optional AI summary. Harmonized from youtubetotranscript.com." />
 
 <BrandBanner name="transcript" />
 

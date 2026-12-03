@@ -36,7 +36,7 @@
 	}
 </script>
 
-<PageHeader title="AI Toolbox" blurb="The model grid from deepai.org/apis, harmonized into your workspace — every tool runs through GuruRoute's connected engines." />
+<PageHeader title="🔧 Tools" blurb="The model grid from deepai.org/apis, harmonized into your workspace — every tool runs through GuruRoute's connected engines." />
 
 <div class="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
 	{#each MODELS as m (m.id)}

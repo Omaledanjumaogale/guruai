@@ -27,7 +27,7 @@
 	<title>Analytics · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Workspace" title="Analytics" blurb="Engine volume, reliability and latency for this workspace — bounded to the latest 1,200 recorded runs.">
+<PageHeader eyebrow="Workspace" title="📊 Analytics" blurb="Engine volume, reliability and latency for this workspace — bounded to the latest 1,200 recorded runs.">
 	<a class="guru-btn guru-btn-ghost" href="/activity">Activity timeline →</a>
 </PageHeader>
 

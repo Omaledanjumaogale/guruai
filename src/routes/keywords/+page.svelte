@@ -42,7 +42,7 @@
 	}
 </script>
 
-<PageHeader title="Keyword Intelligence" blurb="A seed keyword expands into the questions, prepositions and comparisons real searchers use — harmonized from AnswerThePublic." />
+<PageHeader title="🔍 Keyword Intelligence" blurb="A seed keyword expands into the questions, prepositions and comparisons real searchers use — harmonized from AnswerThePublic." />
 
 <BrandBanner name="keywords" />
 

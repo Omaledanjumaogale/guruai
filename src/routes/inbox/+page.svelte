@@ -73,7 +73,7 @@
 	}
 </script>
 
-<PageHeader title="Messages" blurb="A private line to the Guru AI team. Only you and the people in the thread can read it.">
+<PageHeader title="📥 Inbox" blurb="A private line to the Guru AI team. Only you and the people in the thread can read it.">
 	{#if $session}<button class="guru-btn guru-btn-primary" onclick={() => (composing = !composing)}>＋ New conversation</button>{/if}
 </PageHeader>
 

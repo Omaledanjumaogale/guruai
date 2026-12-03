@@ -1,15 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Guru AI">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#111116"/>
-      <stop offset="1" stop-color="#050506"/>
+    <radialGradient id="bg" cx="30%" cy="22%" r="95%">
+      <stop offset="0" stop-color="#1b1520"/>
+      <stop offset=".55" stop-color="#0b0a10"/>
+      <stop offset="1" stop-color="#040405"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a63"/>
+      <stop offset=".5" stop-color="#e8424f"/>
+      <stop offset="1" stop-color="#b02bd4"/>
     </linearGradient>
+    <linearGradient id="gMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffd9de"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#8b7bff"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="0" fill="url(#bg)"/>
-  <rect x="1.5" y="1.5" width="509" height="509" rx="0" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="3"/>
-  <circle cx="256" cy="256" r="154" fill="none" stroke="#e8424f" stroke-width="26" stroke-linecap="round" stroke-dasharray="710 265" transform="rotate(-112 256 256)"/>
-  <path d="M326 188a102 102 0 1 0 15 108" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
-  <path d="M279 256h70" fill="none" stroke="#ffffff" stroke-width="33" stroke-linecap="round"/>
-  <ellipse cx="256" cy="256" rx="224" ry="87" fill="none" stroke="#38bdf8" stroke-width="13" opacity=".92" transform="rotate(-28 256 256)"/>
-  <circle cx="430" cy="156" r="27" fill="#2dd4a0" stroke="#08080b" stroke-width="10"/>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(0.82) translate(-256 -256)">
+  <circle cx="256" cy="256" r="158" fill="none" stroke="url(#ring)" stroke-width="25" stroke-linecap="round" stroke-dasharray="720 273" transform="rotate(-112 256 256)" filter="url(#glow)"/>
+  <path d="M326 188a102 102 0 1 0 15 108" fill="none" stroke="url(#gMark)" stroke-width="37" stroke-linecap="round"/>
+  <path d="M279 256h70" fill="none" stroke="url(#gMark)" stroke-width="34" stroke-linecap="round"/>
+  <ellipse cx="256" cy="256" rx="226" ry="88" fill="none" stroke="url(#orbit)" stroke-width="12" opacity=".95" transform="rotate(-28 256 256)" filter="url(#glow)"/>
+  <circle cx="430" cy="156" r="25" fill="#2dd4a0" stroke="#08080b" stroke-width="9"/>
+  <circle cx="74" cy="352" r="15" fill="#38bdf8" stroke="#08080b" stroke-width="7"/>
+  <circle cx="330" cy="66" r="10" fill="#e8424f"/>
+</svg>
+</g>
 </svg>

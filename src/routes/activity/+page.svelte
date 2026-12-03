@@ -107,7 +107,7 @@
 	<title>Activity · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Workspace" title="Activity" blurb="A single timeline of engine runs, security events and identity changes across your workspace.">
+<PageHeader eyebrow="Workspace" title="🧾 Audit trail" blurb="A single timeline of engine runs, security events and identity changes across your workspace.">
 	{#if me && can(me, "admin.audit.read")}<a class="guru-btn guru-btn-ghost" href="/admin">Admin audit →</a>{/if}
 </PageHeader>
 

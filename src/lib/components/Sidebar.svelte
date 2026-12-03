@@ -8,6 +8,7 @@
 	import Logo from "./Logo.svelte";
 	import Icon from "./Icon.svelte";
 	import ThemeToggle from "./ThemeToggle.svelte";
+	import PushToggle from "./PushToggle.svelte";
 
 	let mobileOpen = $state(false);
 	const current = $derived(page.url.pathname);
@@ -24,7 +25,11 @@
 	const onAdmin = $derived(current === "/admin" || current.startsWith("/admin/"));
 	const section = $derived(
 		NAV.filter((n) => (n.href === "/" ? current === "/" : current === n.href || current.startsWith(`${n.href}/`)))
-			.sort((a, b) => b.href.length - a.href.length)[0]?.label ?? (onAdmin ? "Admin console" : "Workspace")
+			.sort((a, b) => b.href.length - a.href.length)[0]
+			? `${NAV.find((n) => current === n.href || current.startsWith(`${n.href}/`))?.emoji ?? ""} ${NAV.find((n) => current === n.href || current.startsWith(`${n.href}/`))?.label ?? ""}`
+			: onAdmin
+				? "Admin console"
+				: "Workspace"
 	);
 
 	function visible(item: (typeof NAV)[number]): boolean {
@@ -93,7 +98,7 @@
 					title={item.blurb}
 				>
 					<span class="nav-icon"><Icon name={item.href} size={15} /></span>
-					<span class="flex-1 truncate">{item.label}</span>
+					<span class="flex-1 truncate"><span class="mr-1.5" aria-hidden="true">{item.emoji}</span>{item.label}</span>
 					{#if badge(item) > 0}
 						<span class="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-white" aria-label={`${badge(item)} unread`}>
 							{badge(item) > 9 ? "9+" : badge(item)}
@@ -176,6 +181,7 @@
 				<span class="hidden sm:inline">{onAdmin ? "User view" : "Admin console"}</span>
 			</a>
 		{/if}
+		<PushToggle />
 		<ThemeToggle />
 		{#if $account}
 			<a href="/notifications" class="hidden h-9 w-9 place-items-center rounded-lg border border-[var(--line)] text-[var(--ink-soft)] transition hover:border-[var(--line-strong)] hover:text-[var(--ink)] sm:grid" aria-label="Notifications">

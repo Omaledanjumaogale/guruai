@@ -84,7 +84,7 @@
 
 {#snippet codeaction(code: string)}<CopyButton text={code} />{/snippet}
 
-<PageHeader title="Chat" blurb="Multi-model AI chat. Leave the engine on Auto and GuruRoute sends each message to the best connector for the job.">
+<PageHeader title="💬 Chat" blurb="Multi-model AI chat. Leave the engine on Auto and GuruRoute sends each message to the best connector for the job.">
 	<button class="guru-btn guru-btn-primary" onclick={() => newChat()}>＋ New chat</button>
 </PageHeader>
 

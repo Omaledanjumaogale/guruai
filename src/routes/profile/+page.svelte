@@ -58,7 +58,7 @@
 	const roleNames = $derived((me?.roleKeys ?? []).map((key) => key.charAt(0).toUpperCase() + key.slice(1)));
 </script>
 
-<PageHeader title="Your profile" blurb="The identity your team sees across conversations, approvals and the audit trail." />
+<PageHeader title="🪪 Your profile" blurb="The identity your team sees across conversations, approvals and the audit trail." />
 
 {#if !$session}
 	<div class="guru-card p-6">

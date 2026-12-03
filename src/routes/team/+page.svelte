@@ -41,7 +41,7 @@
 	<title>Team · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Organization" title="Team directory" blurb="Who is in the workspace, how they sign in, which plan they hold and whether their E-WIN identity is linked.">
+<PageHeader eyebrow="Organization" title="🤖 Agent roster · Team directory" blurb="Who is in the workspace, how they sign in, which plan they hold and whether their E-WIN identity is linked.">
 	{#if me && can(me, "admin.users.manage")}<a class="guru-btn guru-btn-primary" href="/admin">Manage accounts</a>{:else}<a class="guru-btn guru-btn-ghost" href="/roles">Roles →</a>{/if}
 </PageHeader>
 

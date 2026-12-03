@@ -77,7 +77,7 @@
 	}
 </script>
 
-<PageHeader title="Plan & entitlements" blurb="Your plan decides what the workspace unlocks. Engines still run on keys you own." />
+<PageHeader title="🏪 Plan & entitlements" blurb="Your plan decides what the workspace unlocks. Engines still run on keys you own." />
 
 <div class="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-3">
 	<span class="grid h-8 w-8 place-items-center rounded-lg bg-[var(--sky-soft)] text-[var(--sky)]" aria-hidden="true">◎</span>

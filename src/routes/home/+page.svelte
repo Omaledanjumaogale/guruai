@@ -75,7 +75,7 @@
 		<div class="pointer-events-none absolute right-8 top-6 hidden h-40 w-40 opacity-30 xl:block" style="background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 20px 20px; mask-image: radial-gradient(circle, black, transparent 72%);"></div>
 		<div class="relative grid gap-8 xl:grid-cols-[1fr_340px] xl:items-center">
 			<div>
-				<p class="eyebrow">{today} · Workspace overview</p>
+				<p class="eyebrow">🏠 {today} · Mission Control</p>
 				<h1 class="mt-3 text-[30px] font-extrabold leading-[1.08] tracking-[-0.035em] text-[var(--ink)] sm:text-[36px]">
 					{greeting}, <span class="font-display font-normal italic text-[var(--accent)]">{firstName}.</span>
 				</h1>

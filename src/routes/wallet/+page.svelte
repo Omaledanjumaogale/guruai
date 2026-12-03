@@ -63,7 +63,7 @@
 	];
 </script>
 
-<PageHeader title="Earnings wallet" blurb="Your referral earnings, powered by the 25% continuous compensation across the E-WIN ecosystem." />
+<PageHeader title="💚 Wallet" blurb="Your referral earnings, powered by the 25% continuous compensation across the E-WIN ecosystem." />
 
 {#if !$session}
 	<div class="guru-card p-6 text-center">

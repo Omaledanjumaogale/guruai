@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PageHeader from "$lib/components/PageHeader.svelte";
+	import PushBell from "$lib/components/PushToggle.svelte";
 	import { gq, mx } from "$lib/convex";
 	import { session } from "$lib/auth";
 	import { toastOk, toastErr } from "$lib/stores";
@@ -70,9 +71,20 @@
 	}
 </script>
 
-<PageHeader title="Notifications" blurb="Security alerts, support replies, plan changes and reviewed announcements — all in one feed.">
+<PageHeader title="⚡ Notifications" blurb="Security alerts, support replies, plan changes and reviewed announcements — all in one feed.">
 	{#if $session}<button class="guru-btn guru-btn-ghost" onclick={markAll} disabled={busy || (feed?.unread ?? 0) === 0}>Mark all read</button>{/if}
 </PageHeader>
+
+{#if $session}
+	<section class="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-3">
+		<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--green-soft)] text-[var(--green)]" aria-hidden="true">🔔</span>
+		<div class="min-w-0 flex-1">
+			<p class="text-[12.5px] font-bold text-[var(--ink)]">Push alerts on every device</p>
+			<p class="text-[11px] text-[var(--muted)]">Messages, security notices and announcements reach your phone and desktop instantly — even when the app is closed. Use the bell in the header to enable this device.</p>
+		</div>
+		<PushBell />
+	</section>
+{/if}
 
 {#if !$session}
 	<div class="guru-card p-6">

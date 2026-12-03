@@ -89,7 +89,7 @@
 	}
 </script>
 
-<PageHeader title="Reverse API Lab" blurb="Harmonized from reverse-api-engineer: turn a website's network traffic into typed API clients, and discover connector keys inside your own repos.">
+<PageHeader title="🧪 Reverse API Lab" blurb="Harmonized from reverse-api-engineer: turn a website's network traffic into typed API clients, and discover connector keys inside your own repos.">
 	{#snippet children()}
 		<div class="flex rounded-lg border border-indigo-500/20 p-0.5 text-xs">
 			<button class="rounded-md px-3 py-1.5 {tab === 'har' ? 'bg-indigo-500/25 text-indigo-100' : 'text-slate-400'}" onclick={() => (tab = "har")}>HAR → Client</button>

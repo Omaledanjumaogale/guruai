@@ -75,7 +75,7 @@
 	}
 </script>
 
-<PageHeader title="Roles & access" blurb="Least-privilege by default: every role is a named bundle of permissions, and elevation is reviewed." />
+<PageHeader title="🛂 Roles & access" blurb="Least-privilege by default: every role is a named bundle of permissions, and elevation is reviewed." />
 
 {#if !$session}
 	<div class="guru-card p-6">

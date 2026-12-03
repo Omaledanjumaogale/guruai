@@ -24,7 +24,7 @@
 	}
 </script>
 
-<PageHeader title="Humanizer" blurb="Rewrites AI-generated text so it reads like a skilled human wrote it. Harmonized from WriteHuman and Humbot." />
+<PageHeader title="🔁 Humanizer" blurb="Rewrites AI-generated text so it reads like a skilled human wrote it. Harmonized from WriteHuman and Humbot." />
 
 <div class="grid gap-4 lg:grid-cols-2">
 	<div class="guru-card p-5">

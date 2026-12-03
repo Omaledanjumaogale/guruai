@@ -81,7 +81,7 @@
 	<title>Security · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Account" title="Security" blurb="Sessions, identity links and the security events tied to your account. You stay in control of every device.">
+<PageHeader eyebrow="Account" title="🔐 Security" blurb="Sessions, identity links and the security events tied to your account. You stay in control of every device.">
 	<a class="guru-btn guru-btn-ghost" href="/hub"><Icon name="hub" size={14} /> E-WIN identity</a>
 </PageHeader>
 

@@ -33,7 +33,7 @@
 					<button class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-indigo-500/15" onclick={() => go(item.href)}>
 						<span class="w-5 text-center text-indigo-300">{item.icon}</span>
 						<div>
-							<p class="text-sm font-medium text-slate-100">{item.label}</p>
+							<p class="text-sm font-medium text-slate-100"><span class="mr-1.5" aria-hidden="true">{item.emoji}</span>{item.label}</p>
 							<p class="text-xs text-slate-500">{item.blurb}</p>
 						</div>
 					</button>

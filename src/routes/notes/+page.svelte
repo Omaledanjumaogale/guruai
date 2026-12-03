@@ -47,7 +47,7 @@
 	}
 </script>
 
-<PageHeader title="Notes" blurb="Fast capture with pins, colors, tags and instant search — the Keep experience, saved to your workspace.">
+<PageHeader title="🖊️ Notes" blurb="Fast capture with pins, colors, tags and instant search — the Keep experience, saved to your workspace.">
 	<button class="guru-btn guru-btn-primary" onclick={quickCreate}>＋ New note</button>
 </PageHeader>
 

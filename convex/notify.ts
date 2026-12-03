@@ -1,4 +1,5 @@
 import { isSuperAdmin } from "./authz";
+import { internal } from "./_generated/api";
 
 /** In-app notification fan-out. Preferences are honoured per category; security
  * alerts are always delivered because silence would hide account risk. */
@@ -24,7 +25,7 @@ export async function pushNotification(ctx: any, input: NotifyInput) {
 					? prefs?.message ?? true
 					: prefs?.product ?? true;
 	if (!enabled) return null;
-	return await ctx.db.insert("notifications", {
+	const id = await ctx.db.insert("notifications", {
 		userId: input.userId,
 		kind: input.kind,
 		title: input.title,
@@ -32,6 +33,19 @@ export async function pushNotification(ctx: any, input: NotifyInput) {
 		href: input.href,
 		createdAt: Date.now()
 	});
+	// Fan out to every subscribed device. Scheduled so a slow push provider
+	// can never block the caller, and never fail it.
+	try {
+		await ctx.scheduler.runAfter(0, internal.push.deliverPushInternal, {
+			userId: input.userId,
+			title: input.title,
+			body: input.body,
+			href: input.href
+		});
+	} catch {
+		/* in-app notification already recorded; push is best-effort */
+	}
+	return id;
 }
 
 /** Notify every administrator (bounded scan — the directory is small). */

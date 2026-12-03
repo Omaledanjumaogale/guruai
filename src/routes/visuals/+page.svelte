@@ -36,7 +36,7 @@
 	}
 </script>
 
-<PageHeader title="Visuals" blurb="Paste notes, a plan or a process — Guru turns them into clean diagrams you can export. Harmonized from Napkin AI's text-to-visual idea." />
+<PageHeader title="🌌 Visuals" blurb="Paste notes, a plan or a process — Guru turns them into clean diagrams you can export. Harmonized from Napkin AI's text-to-visual idea." />
 
 <div class="grid gap-4 lg:grid-cols-[380px_1fr]">
 	<div class="guru-card h-fit p-5">

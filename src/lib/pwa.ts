@@ -72,3 +72,95 @@ export async function applyUpdate(): Promise<void> {
 	registration?.waiting?.postMessage("SKIP_WAITING");
 	setTimeout(() => window.location.reload(), 400);
 }
+/* ------------------------------------------------ web push ---- */
+export const pushState = writable<"unknown" | "unsupported" | "denied" | "off" | "on">("unknown");
+export const pushBusy = writable(false);
+
+/** Reflect the current push situation on this device (idempotent). */
+export async function refreshPushState(): Promise<void> {
+	if (typeof window === "undefined") return;
+	if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+		pushState.set("unsupported");
+		return;
+	}
+	if (Notification.permission === "denied") {
+		pushState.set("denied");
+		return;
+	}
+	try {
+		const reg = await navigator.serviceWorker.ready;
+		const sub = await reg.pushManager.getSubscription();
+		pushState.set(sub ? "on" : "off");
+	} catch {
+		pushState.set("off");
+	}
+}
+
+/**
+ * Ask for permission, subscribe this device and register it with the backend.
+ * Works on every device and desktop that supports web push.
+ */
+export async function enablePush(): Promise<"on" | "denied" | "unsupported" | "error"> {
+	pushBusy.set(true);
+	try {
+		if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+			pushState.set("unsupported");
+			return "unsupported";
+		}
+		const permission = await Notification.requestPermission();
+		if (permission !== "granted") {
+			pushState.set("denied");
+			return "denied";
+		}
+		const reg = await navigator.serviceWorker.ready;
+		const { ax } = await import("./convex");
+		const { publicKey } = await ax<{ publicKey: string | null }>("push.vapidPublicKey", {});
+		if (!publicKey) return "error";
+		const keyBytes = Uint8Array.from(atob(publicKey.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+		const existing = await reg.pushManager.getSubscription();
+		const sub =
+			existing ??
+			(await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes.buffer as ArrayBuffer }));
+		const json = sub.toJSON();
+		const token = localStorage.getItem("guru.auth.token") ?? "";
+		const device = /iPhone|iPad|iPod/.test(navigator.userAgent)
+			? "iOS device"
+			: /Android/.test(navigator.userAgent)
+				? "Android device"
+				: /Macintosh/.test(navigator.userAgent)
+					? "Mac"
+					: "Desktop";
+		if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return "error";
+		await ax("push.subscribe", { token, endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth, device });
+		pushState.set("on");
+		return "on";
+	} catch {
+		pushState.set("off");
+		return "error";
+	} finally {
+		pushBusy.set(false);
+	}
+}
+
+/** Unsubscribe this device everywhere (browser + backend). */
+export async function disablePush(): Promise<void> {
+	pushBusy.set(true);
+	try {
+		const reg = await navigator.serviceWorker.ready;
+		const sub = await reg.pushManager.getSubscription();
+		if (sub) {
+			const token = localStorage.getItem("guru.auth.token") ?? "";
+			const endpoint = sub.endpoint;
+			try {
+				const { mx } = await import("./convex");
+				await mx("push.unsubscribe", { token, endpoint });
+			} catch {
+				/* backend may be unreachable; still unsubscribe locally */
+			}
+			await sub.unsubscribe();
+		}
+		pushState.set("off");
+	} finally {
+		pushBusy.set(false);
+	}
+}
