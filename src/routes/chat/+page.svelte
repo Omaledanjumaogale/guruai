@@ -131,10 +131,10 @@
 	<section class="guru-card flex min-h-[60vh] flex-col p-0">
 		<div class="flex items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-2.5">
 			<div class="flex items-center gap-2">
-				<select class="guru-input !w-auto !py-1 text-xs" bind:value={pickerMode} aria-label="Model selector">
-					<option value="agent">🤖 AI Agent — picks & switches models by capacity & performance</option>
-					<option value="auto">⚡ GuruRoute Auto — best task fit</option>
-					<option value="manual">🎯 Choose a model myself</option>
+				<select class="guru-input !w-auto !max-w-full !min-w-0 !py-1 text-xs" bind:value={pickerMode} aria-label="Model selector">
+					<option value="agent">🤖 AI Agent (auto-pick)</option>
+					<option value="auto">⚡ GuruRoute Auto</option>
+					<option value="manual">🎯 My model</option>
 				</select>
 				{#if pickerMode === "manual"}
 					<select class="guru-input !w-auto !py-1 text-xs" bind:value={manualProvider}>
