@@ -47,7 +47,7 @@ export const list = query({
 			.withIndex("by_workspace", (q) => q.eq("workspaceId", workspaceId))
 			.order("desc")
 			.filter((q) => q.eq(q.field("archived"), archived ?? false))
-			.collect();
+			.take(500);
 		// Pinned first, then most recently updated.
 		return all.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt);
 	}

@@ -1,5 +1,35 @@
 import { v } from "convex/values";
 import { internalMutation, mutation, query } from "./_generated/server";
+import internal from "./_generated/api";
+
+/** Retention window for usage telemetry (30 days). */
+const USAGE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+/** Rows deleted per pruning pass — small batches keep free-tier I/O low. */
+const PRUNE_BATCH = 500;
+
+/**
+ * Nightly retention: trims usage telemetry older than 30 days.
+ * Uses the by_created index for a bounded ascending scan and continues in
+ * short follow-up runs when more than one batch remains, so pruning never
+ * blows through free-tier I/O limits in a single transaction.
+ */
+export const pruneOldInternal = internalMutation({
+	args: {},
+	handler: async (ctx) => {
+		const cutoff = Date.now() - USAGE_TTL_MS;
+		const old = await ctx.db
+			.query("usageEvents")
+			.withIndex("by_created", (q) => q.lt("createdAt", cutoff))
+			.order("asc")
+			.take(PRUNE_BATCH);
+		for (const ev of old) await ctx.db.delete(ev._id);
+		if (old.length >= PRUNE_BATCH) {
+			// More to remove — continue shortly without blocking the caller.
+			await ctx.scheduler.runAfter(60 * 1000, internal.usage.pruneOldInternal, {});
+		}
+		return old.length;
+	}
+});
 
 /** Usage telemetry powering the dashboard activity feed. */
 export const record = internalMutation({
@@ -30,10 +60,14 @@ export const recent = query({
 export const counts = query({
 	args: { workspaceId: v.id("workspaces") },
 	handler: async (ctx, { workspaceId }) => {
+		// Bounded read: only the latest 1000 events are counted. Usage telemetry
+		// is also pruned nightly (internal.usage.pruneOldInternal) so this table
+		// never grows unbounded and keeps Convex egress inside free-tier limits.
 		const events = await ctx.db
 			.query("usageEvents")
 			.withIndex("by_workspace", (q) => q.eq("workspaceId", workspaceId))
-			.collect();
+			.order("desc")
+			.take(1000);
 		const byModule: Record<string, number> = {};
 		let ok = 0;
 		let failed = 0;
@@ -86,13 +120,15 @@ export const modelHealth = query({
 	}
 });
 
+/** Manual clear from Settings — bounded to the latest 1000 events per run. */
 export const clearForWorkspace = mutation({
 	args: { workspaceId: v.id("workspaces") },
 	handler: async (ctx, { workspaceId }) => {
 		const events = await ctx.db
 			.query("usageEvents")
 			.withIndex("by_workspace", (q) => q.eq("workspaceId", workspaceId))
-			.collect();
+			.order("desc")
+			.take(1000);
 		for (const e of events) await ctx.db.delete(e._id);
 	}
 });

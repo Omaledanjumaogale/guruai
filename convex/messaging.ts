@@ -12,7 +12,7 @@ async function staffParticipant(ctx: any, conversationId: any) {
 	const existing = await ctx.db
 		.query("conversationParticipants")
 		.withIndex("by_conversation", (q: any) => q.eq("conversationId", conversationId))
-		.collect();
+		.take(300);
 	if (!existing.some((p: any) => p.userId === admin._id)) {
 		await ctx.db.insert("conversationParticipants", {
 			conversationId,
@@ -80,7 +80,7 @@ export const listMine = query({
 		const parts = await ctx.db
 			.query("conversationParticipants")
 			.withIndex("by_user", (q) => q.eq("userId", caller.user._id))
-			.collect();
+			.take(200);
 		const rows = await Promise.all(
 			parts.slice(0, 40).map(async (p) => {
 				const conversation = await ctx.db.get(p.conversationId);
@@ -168,7 +168,7 @@ export const send = mutation({
 		const parts = await ctx.db
 			.query("conversationParticipants")
 			.withIndex("by_conversation", (q) => q.eq("conversationId", conversationId))
-			.collect();
+			.take(300);
 		for (const p of parts) {
 			if (p.userId === caller.user._id) {
 				await ctx.db.patch(p._id, { lastReadAt: now });
@@ -194,7 +194,7 @@ export const markRead = mutation({
 		const p = await ctx.db
 			.query("conversationParticipants")
 			.withIndex("by_conversation", (q) => q.eq("conversationId", conversationId))
-			.collect();
+			.take(300);
 		const mine = p.find((row) => row.userId === caller.user._id);
 		if (mine) await ctx.db.patch(mine._id, { lastReadAt: Date.now() });
 		return Boolean(mine);
@@ -250,7 +250,7 @@ export const join = mutation({
 		const parts = await ctx.db
 			.query("conversationParticipants")
 			.withIndex("by_conversation", (q) => q.eq("conversationId", conversationId))
-			.collect();
+			.take(300);
 		if (!parts.some((p) => p.userId === caller.user._id)) {
 			await ctx.db.insert("conversationParticipants", {
 				conversationId,
@@ -273,7 +273,7 @@ export const unread = query({
 		const parts = await ctx.db
 			.query("conversationParticipants")
 			.withIndex("by_user", (q) => q.eq("userId", caller.user._id))
-			.collect();
+			.take(200);
 		let count = 0;
 		for (const p of parts) {
 			const c = await ctx.db.get(p.conversationId);

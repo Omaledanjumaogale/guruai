@@ -188,7 +188,7 @@ export default defineSchema({
 		ok: v.boolean(),
 		ms: v.optional(v.number()),
 		createdAt: v.number()
-	}).index("by_workspace", ["workspaceId", "createdAt"]),
+	}).index("by_workspace", ["workspaceId", "createdAt"]).index("by_created", ["createdAt"]),
 
 	// Accounts — OAuth (Google/GitHub) or the super-admin password login.
 	// ---------------------------------------------------------- identity ----

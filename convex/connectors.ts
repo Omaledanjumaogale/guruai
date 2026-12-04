@@ -37,7 +37,7 @@ export const list = query({
 		await ctx.db
 			.query("connectors")
 			.withIndex("by_workspace", (q) => q.eq("workspaceId", workspaceId))
-			.collect()
+			.take(200)
 });
 
 export const remove = mutation({

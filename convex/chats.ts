@@ -19,7 +19,7 @@ export const list = query({
 			.withIndex("by_workspace_updated", (q) => q.eq("workspaceId", workspaceId))
 			.order("desc")
 			.filter((q) => q.eq(q.field("archived"), archived ?? false))
-			.collect()
+			.take(200)
 });
 
 export const get = query({
@@ -51,7 +51,7 @@ export const setArchived = mutation({
 export const remove = mutation({
 	args: { id: v.id("chats") },
 	handler: async (ctx, { id }) => {
-		const msgs = await ctx.db.query("messages").withIndex("by_chat", (q) => q.eq("chatId", id)).collect();
+		const msgs = await ctx.db.query("messages").withIndex("by_chat", (q) => q.eq("chatId", id)).take(500);
 		for (const m of msgs) await ctx.db.delete(m._id);
 		await ctx.db.delete(id);
 	}
@@ -73,7 +73,7 @@ export const messagesFor = query({
 			.query("messages")
 			.withIndex("by_chat", (q) => q.eq("chatId", chatId))
 			.order("asc")
-			.collect()
+			.take(500)
 });
 
 /** Append the model answer and auto-title empty chats. */

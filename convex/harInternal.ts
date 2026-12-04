@@ -22,6 +22,9 @@ export const insertSession = internalMutation({
 export const insertClient = internalMutation({
 	args: { sessionId: v.id("harSessions"), workspaceId: v.id("workspaces"), language: v.string(), code: v.string(), generatedBy: v.string() },
 	handler: async (ctx, args) => {
-		return ctx.db.insert("generatedClients", { ...args, createdAt: Date.now() });
+		// Cap generated code size: generated clients are plain-text artifacts;
+		// anything larger does not belong in the Convex control plane.
+		const code = args.code.length > 400_000 ? args.code.slice(0, 400_000) : args.code;
+		return ctx.db.insert("generatedClients", { ...args, code, createdAt: Date.now() });
 	}
 });

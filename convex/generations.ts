@@ -28,13 +28,13 @@ export const list = query({
 			.query("generations")
 			.withIndex("by_workspace_kind", (q) => q.eq("workspaceId", workspaceId).eq("kind", kind ?? "image"))
 			.order("desc")
-			.collect();
+			.take(200);
 		if (kind) return all.slice(0, limit ?? 30);
 		const everything = await ctx.db
 			.query("generations")
 			.withIndex("by_workspace", (q) => q.eq("workspaceId", workspaceId))
 			.order("desc")
-			.collect();
+			.take(200);
 		return everything.slice(0, limit ?? 30);
 	}
 });

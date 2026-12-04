@@ -43,7 +43,7 @@ export const list = query({
 			.query("agents")
 			.withIndex("by_workspace", (q) => q.eq("workspaceId", workspaceId))
 			.order("desc")
-			.collect()
+			.take(200)
 });
 
 export const get = query({
