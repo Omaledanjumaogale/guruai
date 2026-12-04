@@ -1,6 +1,6 @@
 import { v } from "convex/values";
 import { internalMutation, mutation, query } from "./_generated/server";
-import internal from "./_generated/api";
+import { internal } from "./_generated/api";
 
 /** Retention window for usage telemetry (30 days). */
 const USAGE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -23,11 +23,22 @@ export const pruneOldInternal = internalMutation({
 			.order("asc")
 			.take(PRUNE_BATCH);
 		for (const ev of old) await ctx.db.delete(ev._id);
-		if (old.length >= PRUNE_BATCH) {
-			// More to remove — continue shortly without blocking the caller.
-			await ctx.scheduler.runAfter(60 * 1000, internal.usage.pruneOldInternal, {});
-		}
+		// Self-perpetuating daily loop: every run schedules the next one 24h
+		// ahead (and sooner when a backlog remains). This avoids the crons.ts
+		// chicken-and-egg codegen problem on clean CI checkouts while keeping
+		// retention running forever after a single bootstrap call.
+		const nextDelayMs = old.length >= PRUNE_BATCH ? 60 * 1000 : 24 * 60 * 60 * 1000;
+		await ctx.scheduler.runAfter(nextDelayMs, internal.usage.pruneOldInternal, {});
 		return old.length;
+	}
+});
+
+/** One-time bootstrap for the self-perpetuating retention loop (idempotent). */
+export const startRetention = mutation({
+	args: {},
+	handler: async (ctx) => {
+		await ctx.scheduler.runAfter(0, internal.usage.pruneOldInternal, {});
+		return "retention loop scheduled";
 	}
 });
 
