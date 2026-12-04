@@ -5,7 +5,7 @@
 	import StatusDot from "$lib/components/StatusDot.svelte";
 	import { workspaceId, toastOk, toastErr, errorText } from "$lib/stores";
 	import { gq, mx, ax } from "$lib/convex";
-	import { route, detectTask, DEFAULT_MODELS, TASK_TYPES } from "$lib/routing";
+	import { route, detectTask, agentPick, DEFAULT_MODELS, TASK_TYPES, type ModelHealth } from "$lib/routing";
 	import CopyButton from "$lib/components/CopyButton.svelte";
 	import Logo from "$lib/components/Logo.svelte";
 
@@ -22,7 +22,9 @@
 	// ---- composer state ----
 	let draft = $state("");
 	let sending = $state(false);
-	let autoRoute = $state(true);
+	type PickerMode = "agent" | "auto" | "manual";
+	let pickerMode = $state<PickerMode>("agent");
+	const autoRoute = $derived(pickerMode !== "manual");
 	let manualProvider = $state("openai");
 	let manualModel = $state(DEFAULT_MODELS.openai[0].model);
 
@@ -30,6 +32,8 @@
 	const connectors = $derived(S_connectors ? $S_connectors : null);
 	const S_routingRules = $derived(wid ? gq("settings.readSetting", { workspaceId: wid, key: "routing.rules" }) : null);
 	const routingRules = $derived(S_routingRules ? $S_routingRules : null);
+	const S_health = $derived(wid ? gq<ModelHealth[]>("usage.modelHealth", { workspaceId: wid }) : null);
+	const health = $derived(S_health ? ($S_health ?? []) : []);
 
 	async function newChat(title = "New chat") {
 		const id = (await mx("chats.create", { workspaceId: wid, title, model: "auto", provider: "auto", routedBy: "gururoute" })) as unknown as string;
@@ -50,13 +54,17 @@
 			// Route the task.
 			const task = detectTask(text);
 			const available = (connectors ?? []).map((c: any) => ({ provider: c.provider }));
-			const result = autoRoute
-				? route(task, available, routingRules ?? [])
-				: { provider: manualProvider, model: manualModel, reason: "Manual selection", ranked: [] };
+			const result =
+				pickerMode === "agent"
+					? agentPick(task, available, routingRules ?? [], health)
+					: pickerMode === "auto"
+						? route(task, available, routingRules ?? [])
+						: { provider: manualProvider, model: manualModel, reason: "Manual selection", ranked: [] };
 			const history = [...(messages ?? []), { role: "user", content: text }].slice(-12).map((m: any) => ({ role: m.role, content: m.content }));
 			const out = await ax("ai.chat", { workspaceId: wid, messages: history, provider: result.provider, model: result.model });
 			await mx("chats.appendAssistant", { chatId, workspaceId: wid, content: out.text, model: `${result.provider}:${result.model}`, tokens: out.tokens });
-			if (autoRoute) toastOk(`GuruRoute → ${result.provider} (${task})`);
+			if (pickerMode === "agent") toastOk(result.reason.slice(0, 120));
+			else if (pickerMode === "auto") toastOk(`GuruRoute → ${result.provider} (${task})`);
 		} catch (e) {
 			toastErr(e);
 			const errText = errorText(e);
@@ -123,11 +131,12 @@
 	<section class="guru-card flex min-h-[60vh] flex-col p-0">
 		<div class="flex items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-2.5">
 			<div class="flex items-center gap-2">
-				<label class="flex items-center gap-1.5 text-xs text-[var(--muted)]">
-					<input type="checkbox" bind:checked={autoRoute} class="accent-[var(--accent)]" />
-					<strong class="text-[var(--ink)]">GuruRoute Auto</strong>
-				</label>
-				{#if !autoRoute}
+				<select class="guru-input !w-auto !py-1 text-xs" bind:value={pickerMode} aria-label="Model selector">
+					<option value="agent">🤖 AI Agent — picks & switches models by capacity & performance</option>
+					<option value="auto">⚡ GuruRoute Auto — best task fit</option>
+					<option value="manual">🎯 Choose a model myself</option>
+				</select>
+				{#if pickerMode === "manual"}
 					<select class="guru-input !w-auto !py-1 text-xs" bind:value={manualProvider}>
 						{#each Object.keys(DEFAULT_MODELS) as p (p)}
 							<option value={p}>{p}</option>

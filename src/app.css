@@ -69,9 +69,9 @@
 	--surface: #ffffff;
 	--surface-2: #f7f6f2;
 	--surface-3: #ebe9e2;
-	--ink: #060608;
-	--ink-soft: #1d1e24;
-	--muted: #4d5260;
+	--ink: #0b1e4b;
+	--ink-soft: #14295c;
+	--muted: #3f5187;
 	--line: rgba(16, 17, 22, 0.1);
 	--line-strong: rgba(16, 17, 22, 0.2);
 	--accent: #d1263a;
@@ -411,11 +411,30 @@ html[data-theme="light"] .guru-btn {
 :root[data-theme="light"] .text-slate-400,
 :root[data-theme="light"] .text-slate-500,
 :root[data-theme="light"] .text-slate-600 { color: var(--muted); }
+/* Accent-tinted legacy text classes → readable theme colours in light mode */
+:root[data-theme="light"] .text-indigo-100,
+:root[data-theme="light"] .text-indigo-200 { color: var(--ink-soft); }
+:root[data-theme="light"] .text-indigo-300 { color: var(--accent); }
+:root[data-theme="light"] .text-cyan-100,
+:root[data-theme="light"] .text-cyan-200 { color: var(--ink-soft); }
+:root[data-theme="light"] .text-cyan-300 { color: var(--sky); }
+:root[data-theme="light"] .text-emerald-300,
+:root[data-theme="light"] .text-emerald-400 { color: var(--green); }
+:root[data-theme="light"] .text-rose-200,
+:root[data-theme="light"] .text-rose-300,
+:root[data-theme="light"] .text-rose-400 { color: var(--accent); }
+:root[data-theme="light"] .text-amber-200,
+:root[data-theme="light"] .text-amber-300 { color: #8a5200; }
+:root[data-theme="light"] .text-sky-300,
+:root[data-theme="light"] .text-sky-400 { color: var(--sky); }
 :root[data-theme="light"] [class*="bg-ink-"] { background-color: var(--surface); }
 :root[data-theme="light"] [class*="border-white/"] { border-color: var(--line); }
 :root[data-theme="light"] [class*="divide-white/"] > :not([hidden]) ~ :not([hidden]) { border-color: var(--line); }
 :root[data-theme="light"] [class*="bg-white/"] { background-color: rgba(16, 17, 22, 0.035); }
 :root[data-theme="light"] [class*="border-slate-"] { border-color: var(--line); }
+:root[data-theme="light"] [class*="bg-indigo-500/"] { background-color: var(--accent-soft); }
+:root[data-theme="light"] [class*="bg-ink-850/"],
+:root[data-theme="light"] [class*="bg-ink-950/"] { background-color: var(--surface-2); }
 :root[data-theme="light"] [class*="bg-[#05"],
 :root[data-theme="light"] [class*="bg-[#06"],
 :root[data-theme="light"] [class*="bg-[#07"],

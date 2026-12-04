@@ -91,3 +91,98 @@ export function route(
 		ranked
 	};
 }
+
+/* ---------------------------------------------- AI agent model picker ---- */
+
+export type ModelHealth = {
+	provider: string;
+	model: string;
+	ok: number;
+	failed: number;
+	successRate: number | null;
+	avgMs: number | null;
+	volume: number;
+};
+
+export type AgentPick = RouteResult & { switchedFrom?: string };
+
+/**
+ * The AI agent model selector.
+ *
+ * Picks (and dynamically changes) the model for a task by combining three
+ * signals, in this order of weight:
+ *   1. Task fit — what the model family is good at (code / writing / …).
+ *   2. Performance — recent success rate from live usage telemetry.
+ *   3. Capacity & speed — recent average latency; sustained slow models are
+ *      demoted until they prove fast again.
+ *
+ * If the top pick is degrading (below 80% success or slower than 1.5× the
+ * fleet median), the agent automatically switches to the next healthy model
+ * and explains why. Falls back to GuruRoute's task-fit routing when there is
+ * no telemetry yet (fresh workspace).
+ */
+export function agentPick(
+	task: string,
+	available: { provider: string; label?: string }[],
+	rules: RouteRule[] = [],
+	health: ModelHealth[] = []
+): AgentPick {
+	const base = route(task, available, rules);
+	const pool = base.ranked.length > 0 ? base.ranked : [{ provider: base.provider, model: base.model, score: 1 }];
+	if (health.length === 0) {
+		return { ...base, reason: `🤖 Agent (no telemetry yet): ${base.reason}` };
+	}
+
+	const medians = health.filter((h) => h.avgMs).map((h) => h.avgMs as number).sort((a, b) => a - b);
+	const medianMs = medians.length > 0 ? medians[Math.floor(medians.length / 2)] : null;
+
+	const scored = pool.map((candidate) => {
+		const stats = health.filter((h) => h.provider === candidate.provider);
+		if (stats.length === 0) return { ...candidate, score: candidate.score, healthy: true, detail: "no history" };
+		const volume = stats.reduce((sum, h) => sum + h.volume, 0);
+		const ok = stats.reduce((sum, h) => sum + h.ok, 0);
+		const successRate = ok + Math.min(stats.reduce((sum, h) => sum + h.failed, 0), volume) > 0 ? ok / volume : null;
+		const latencies = stats.map((h) => h.avgMs).filter((m): m is number => typeof m === "number");
+		const avgMs = latencies.length > 0 ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null;
+		let score = candidate.score;
+		const reasons: string[] = [];
+		if (successRate !== null) {
+			const reliability = successRate >= 0.95 ? 1 : successRate >= 0.8 ? 0.75 : successRate >= 0.5 ? 0.4 : 0.1;
+			score *= reliability;
+			if (successRate < 0.8) reasons.push(`${Math.round(successRate * 100)}% success`);
+		}
+		if (avgMs !== null && medianMs) {
+			if (avgMs > medianMs * 1.5) {
+				score *= 0.7;
+				reasons.push(`${avgMs}ms vs ${medianMs}ms fleet median`);
+			} else if (avgMs < medianMs * 0.7) {
+				score *= 1.1;
+				reasons.push(`fast: ${avgMs}ms`);
+			}
+		}
+		const healthy = (successRate === null || successRate >= 0.5) && score > 0.3;
+		return { ...candidate, score: Number(score.toFixed(3)), healthy, detail: reasons.join(" · ") };
+	});
+
+	scored.sort((a, b) => b.score - a.score);
+	const best = scored[0];
+	const degraded = !best.healthy || best.detail.includes("% success");
+	if (degraded && scored.length > 1) {
+		const next = scored.find((s) => s.healthy && s.provider !== best.provider);
+		if (next) {
+			return {
+				provider: next.provider,
+				model: next.model,
+				reason: `🤖 Agent switched from ${best.provider} (${best.detail || "degrading"}) to ${next.provider} — the healthy top performer${next.detail ? ` (${next.detail})` : ""}.`,
+				ranked: scored,
+				switchedFrom: best.provider
+			};
+		}
+	}
+	return {
+		provider: best.provider,
+		model: best.model,
+		reason: `🤖 Agent picked ${best.provider} for "${task}"${best.detail ? ` — ${best.detail}` : ""}.`,
+		ranked: scored
+	};
+}
