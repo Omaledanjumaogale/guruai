@@ -75,5 +75,6 @@
     "eventEndpoint": null,
     "inboundWebhook": null,
     "status": "heartbeat-and-identity-only"
-  }
+  },
+  "contractVersion": "1.0.0"
 }
