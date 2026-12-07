@@ -51,6 +51,9 @@ Browsers never see provider keys or password hashes; they hold an opaque `gst_..
 - **Identity:** E-WIN Hub credentials are verified server-to-server and bound to `users.hubId`. The hub
   password and central session token are never stored. The optional ticket-SSO flow is not enabled because
   Guru AI is not yet in the central application registry.
+- **GuruBot:** Guru AI links to the separate GuruBot operator deployment and probes its public
+  `GET https://gurubot.ewinproject.org/api/health` from the `/hub` page. It reads live status, version,
+  provider/channel coverage and latency; it never proxies GuruBot data or shares a session.
 - **Billing:** local plan records remain readable, but **no central wallet, quote, hold or charge is active**.
   Central policy keeps native platform wallets disabled until registration, harmonization, account linking,
   backups and reconciliation are verified. `ewin.platform.json` marks this state explicitly.
@@ -76,14 +79,14 @@ npx convex deploy
 
 export CLOUDFLARE_API_TOKEN=...         # Cloudflare Pages
 export CLOUDFLARE_ACCOUNT_ID=...
-npx wrangler pages deploy build --project-name guruai --branch main
+npx wrangler pages deploy build --project-name guruai --branch master
 ```
 
 Backend environment (`npx convex env set KEY value`): `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`,
 `APP_URL`, `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET`,
-`RESEND_API_KEY`, `AGNES_AI_KEY`, `ADMIN_SESSION_SECRET`, `EWIN_HUB_SITE_URL`, `EWIN_HUB_APP_URL`
-(hub endpoints default to the production E-WIN deployment; set `EWIN_HUB_DISABLED=1` for an isolated
-local install).
+`RESEND_API_KEY`, `AGNES_AI_KEY`, `ADMIN_SESSION_SECRET`, `EWIN_HUB_SITE_URL`, `EWIN_HUB_APP_URL`,
+`GURUBOT_SITE_URL` (hub and GuruBot endpoints default to the production E-WIN deployments; set
+`EWIN_HUB_DISABLED=1` for an isolated local install).
 
 ## Quality gates
 
@@ -92,8 +95,9 @@ npm run check            # svelte-check: 0 errors, 0 warnings
 npm run build            # static build + build-info.json
 npm run assets:unique    # master art uniqueness and distinct banner copy
 npm run assets:check     # 10 WebP masters + 20 responsive derivatives in build/
-npm run verify:build     # 25 route shells, _routes.json, build identity, assets
+npm run verify:build     # 31 route shells, _routes.json, build identity, assets
 npm run verify:platform  # platform manifest: identity bound, billing honestly off
+npm run audit:routes     # every route mounts, both themes, console-clean (local browser)
 PRODUCTION_URL=https://guruai.ewinproject.org npm run production:verify
 ```
 

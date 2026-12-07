@@ -6,7 +6,7 @@ import path from "node:path";
 const root = process.cwd();
 const build = path.join(root, "build");
 const failures = [];
-const ROUTES = ["/", "/home", "/chat", "/images", "/video", "/music", "/visuals", "/humanizer", "/tools", "/keywords", "/transcript", "/convert", "/notes", "/agents", "/reverse-api", "/connectors", "/models", "/settings", "/login", "/admin", "/roles", "/subscription", "/inbox", "/notifications", "/profile"];
+const ROUTES = ["/", "/home", "/chat", "/images", "/video", "/music", "/visuals", "/humanizer", "/tools", "/keywords", "/transcript", "/convert", "/notes", "/agents", "/reverse-api", "/connectors", "/models", "/settings", "/login", "/admin", "/roles", "/subscription", "/inbox", "/notifications", "/profile", "/analytics", "/activity", "/hub", "/team", "/security", "/wallet"];
 
 const fileFor = (route) => (route === "/" ? path.join(build, "index.html") : path.join(build, `${route.slice(1)}.html`));
 for (const route of ROUTES) {

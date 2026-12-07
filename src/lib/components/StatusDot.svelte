@@ -14,7 +14,7 @@
 	const s = $derived(map[status] ?? { color: "bg-slate-500", label: status });
 </script>
 
-<span class="inline-flex items-center gap-1.5 rounded-full bg-ink-800/80 px-2.5 py-1 text-[11px] font-medium text-slate-300">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-ink-800/80 px-2.5 py-1 text-[12px] font-medium text-slate-300">
 	<span class="h-1.5 w-1.5 rounded-full {s.color}"></span>
 	{s.label}
 </span>

@@ -54,7 +54,7 @@
 	</svg>
 	<div class="relative flex flex-col gap-2 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-7">
 		<div class="max-w-xl">
-			<p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--accent)]">{banner.eyebrow}</p>
+			<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--accent)]">{banner.eyebrow}</p>
 			<h2 id="{banner.id}-title" class="mt-1 font-display text-[22px] leading-tight text-[var(--ink)] sm:text-2xl">{banner.title}</h2>
 			<p class="mt-1 text-xs leading-relaxed text-[var(--muted)] sm:text-sm">{banner.inscription}</p>
 		</div>

@@ -68,7 +68,7 @@
 	}
 </script>
 
-<PageHeader title="🔗 Connections" blurb="Every engine in Guru AI runs on keys you own. Keys are stored server-side, shown masked, and never returned to the browser.">
+<PageHeader title="Connections" blurb="Every engine in Guru AI runs on keys you own. Keys are stored server-side, shown masked, and never returned to the browser.">
 	<button class="guru-btn guru-btn-primary" onclick={() => (open = true)}>＋ Add connector</button>
 </PageHeader>
 
@@ -88,15 +88,15 @@
 					<div>
 						<h3 class="flex items-center gap-2 text-sm font-semibold text-white">{c.provider} <StatusDot status={c.status} /></h3>
 						<p class="text-xs text-slate-500">{c.label} · {c.masked}</p>
-						{#if c.baseUrl}<p class="text-[10px] text-slate-600">{c.baseUrl}</p>{/if}
-						{#if c.lastError}<p class="mt-1 text-[10px] text-rose-300/80">{c.lastError}</p>{/if}
+						{#if c.baseUrl}<p class="text-[11px] text-slate-600">{c.baseUrl}</p>{/if}
+						{#if c.lastError}<p class="mt-1 text-[11px] text-rose-300/80">{c.lastError}</p>{/if}
 					</div>
 					<div class="flex gap-1">
 						<button class="guru-btn guru-btn-ghost !px-2.5 !py-1 text-xs" onclick={() => test(c)}>Test</button>
 						<button class="text-sm text-slate-500 hover:text-rose-300" onclick={() => remove(c)}>🗑</button>
 					</div>
 				</div>
-				<p class="mt-2 text-[10px] uppercase tracking-wider text-slate-600">via {c.origin === "reverse-api-extractor" ? "Reverse API extractor" : "manual entry"}</p>
+				<p class="mt-2 text-[11px] uppercase tracking-wider text-slate-600">via {c.origin === "reverse-api-extractor" ? "Reverse API extractor" : "manual entry"}</p>
 			</div>
 		{/each}
 	</div>
@@ -132,7 +132,7 @@
 					</div>
 				{/if}
 				<button class="guru-btn guru-btn-primary w-full" disabled={!token.trim()} onclick={add}>Save to vault</button>
-				<p class="text-[11px] leading-relaxed text-slate-500">Keys live in your Convex backend, scoped to this workspace, and are only used server-side when an engine runs.</p>
+				<p class="text-[12px] leading-relaxed text-slate-500">Keys live in your Convex backend, scoped to this workspace, and are only used server-side when an engine runs.</p>
 			</div>
 		</div>
 	</div>

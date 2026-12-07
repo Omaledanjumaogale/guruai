@@ -70,7 +70,7 @@
 		{#if lastError}
 			<p class="mt-3 rounded-lg border border-rose-400/30 bg-rose-400/10 p-2.5 text-xs leading-relaxed text-rose-200">{lastError}</p>
 		{/if}
-		<p class="mt-3 text-[11px] leading-relaxed text-slate-500">Runs through your {engine} connector in the Connector Vault. Results are saved to your workspace history.</p>
+		<p class="mt-3 text-[12px] leading-relaxed text-slate-500">Runs through your {engine} connector in the Connector Vault. Results are saved to your workspace history.</p>
 	</div>
 
 	<div>

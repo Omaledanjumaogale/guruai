@@ -1,5 +1,5 @@
 // Width audit: 320–430 + tablet, on the live production app, via installed Edge.
-import { chromium } from "playwright-core";
+import { launchBrowser } from "./browser.mjs";
 
 const BASE = process.env.PRODUCTION_URL ?? "https://guruai.ewinproject.org";
 const VIEWPORTS = [
@@ -10,8 +10,7 @@ const VIEWPORTS = [
 ];
 const ROUTES = (process.env.ROUTES ? process.env.ROUTES.split(",") : null) ?? ["/", "/login", "/home", "/wallet", "/chat", "/notes", "/agents", "/images", "/keywords", "/convert", "/notes", "/reverse-api", "/connectors", "/models", "/settings", "/subscription", "/profile", "/roles", "/security", "/team", "/admin", "/hub", "/analytics", "/activity", "/inbox", "/notifications", "/visuals", "/humanizer", "/tools", "/transcript", "/video", "/music"];
 
-const exe = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
-const browser = await chromium.launch({ channel: undefined, executablePath: exe, headless: true });
+const browser = await launchBrowser();
 const failures = [];
 for (const vp of VIEWPORTS) {
 	const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });

@@ -58,7 +58,7 @@
 	const roleNames = $derived((me?.roleKeys ?? []).map((key) => key.charAt(0).toUpperCase() + key.slice(1)));
 </script>
 
-<PageHeader title="🪪 Your profile" blurb="The identity your team sees across conversations, approvals and the audit trail." />
+<PageHeader title="Your profile" blurb="The identity your team sees across conversations, approvals and the audit trail." />
 
 {#if !$session}
 	<div class="guru-card p-6">
@@ -73,7 +73,7 @@
 				<div class="min-w-0">
 					<p class="truncate text-sm font-semibold text-white">{form.displayName || "Your name"}</p>
 					<p class="truncate text-xs text-slate-500">{me?.account.email ?? $account?.email}</p>
-					<p class="mt-1 text-[11px] text-indigo-300">{roleNames.join(" · ") || "Member"}</p>
+					<p class="mt-1 text-[12px] text-indigo-300">{roleNames.join(" · ") || "Member"}</p>
 				</div>
 			</div>
 
@@ -97,12 +97,12 @@
 				<label class="block sm:col-span-2">
 					<span class="guru-label">Website</span>
 					<input class="guru-input mt-1" type="url" maxlength="300" bind:value={form.website} placeholder="https://" />
-					<span class="mt-1 block text-[11px] text-slate-500">Only http(s) links are stored.</span>
+					<span class="mt-1 block text-[12px] text-slate-500">Only http(s) links are stored.</span>
 				</label>
 				<label class="block sm:col-span-2">
 					<span class="guru-label">Bio</span>
 					<textarea class="guru-input mt-1 min-h-24" maxlength="600" bind:value={form.bio} placeholder="A short introduction for your team."></textarea>
-					<span class="mt-1 block text-[11px] text-slate-500">{form.bio.length}/600</span>
+					<span class="mt-1 block text-[12px] text-slate-500">{form.bio.length}/600</span>
 				</label>
 			</div>
 
@@ -131,7 +131,7 @@
 					<a href="/subscription" class="guru-btn guru-btn-ghost !px-3 !py-1.5 !text-xs">Plan</a>
 					<a href="/notifications" class="guru-btn guru-btn-ghost !px-3 !py-1.5 !text-xs">Notifications</a>
 				</div>
-				<p class="mt-3 text-[11px] text-slate-600">Your profile is visible to administrators for approvals and support.</p>
+				<p class="mt-3 text-[12px] text-slate-600">Your profile is visible to administrators for approvals and support.</p>
 			</div>
 		</div>
 	</div>

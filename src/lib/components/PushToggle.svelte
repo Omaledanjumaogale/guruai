@@ -58,8 +58,8 @@
 	{#if open}
 		<div class="fixed inset-0 z-40" onclick={() => (open = false)} aria-hidden="true"></div>
 		<div class="absolute right-0 top-11 z-50 w-[min(88vw,300px)] rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-2xl">
-			<p class="text-[12.5px] font-bold text-[var(--ink)]">Alerts on this device</p>
-			<p class="mt-1 text-[11px] leading-relaxed text-[var(--muted)]">
+			<p class="text-[13px] font-bold text-[var(--ink)]">Alerts on this device</p>
+			<p class="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">
 				{#if $pushState === "on"}
 					Push alerts are live here — messages, security notices and announcements reach this device even when the app is closed.
 				{:else if $pushState === "denied"}
@@ -71,14 +71,14 @@
 				{/if}
 			</p>
 			<button
-				class="guru-btn guru-btn-primary mt-3 w-full !py-1.5 !text-[12px]"
+				class="guru-btn guru-btn-primary mt-3 w-full !py-1.5 !text-[13px]"
 				onclick={toggle}
 				disabled={$pushBusy || $pushState === "unsupported" || !$session}
 			>
 				{$pushBusy ? "Working…" : $pushState === "on" ? "Turn off on this device" : "Enable alerts"}
 			</button>
 			{#if !$session}
-				<p class="mt-2 text-center text-[10.5px] text-[var(--muted)]">Sign in to register this device.</p>
+				<p class="mt-2 text-center text-[11px] text-[var(--muted)]">Sign in to register this device.</p>
 			{/if}
 		</div>
 	{/if}

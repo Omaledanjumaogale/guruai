@@ -107,7 +107,7 @@
 	<title>Activity · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Workspace" title="🧾 Audit trail" blurb="A single timeline of engine runs, security events and identity changes across your workspace.">
+<PageHeader eyebrow="Workspace" title="Audit trail" blurb="A single timeline of engine runs, security events and identity changes across your workspace.">
 	{#if me && can(me, "admin.audit.read")}<a class="guru-btn guru-btn-ghost" href="/admin">Admin audit →</a>{/if}
 </PageHeader>
 
@@ -128,25 +128,25 @@
 				<div class="guru-card px-4 py-4">
 					<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--muted)]"><Icon name={stat.icon} size={15} /></span>
 					<p class="mt-3 text-[24px] font-extrabold leading-none tracking-tight text-[var(--ink)]">{stat.value}</p>
-					<p class="mt-1 text-[9.5px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{stat.label}</p>
+					<p class="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{stat.label}</p>
 				</div>
 			{/each}
 		</section>
 
 		<section class="guru-card p-5">
 			<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-				<h2 class="text-[14px] font-extrabold tracking-tight text-[var(--ink)]">Unified timeline</h2>
+				<h2 class="text-[14.5px] font-extrabold tracking-tight text-[var(--ink)]">Unified timeline</h2>
 				<div class="flex flex-wrap gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] p-1">
 					{#each filters as f (f.key)}
 						<button
-							class="rounded-md px-2.5 py-1 text-[10px] font-bold transition {filter === f.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink)]'}"
+							class="rounded-md px-2.5 py-1 text-[11px] font-bold transition {filter === f.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink)]'}"
 							onclick={() => (filter = f.key)}>{f.label}</button>
 					{/each}
 				</div>
 			</div>
 
 			{#if filtered.length === 0}
-				<p class="py-6 text-center text-[12px] leading-relaxed text-[var(--muted)]">No activity in this view yet. Run an engine or update your identity to populate the timeline.</p>
+				<p class="py-6 text-center text-[13px] leading-relaxed text-[var(--muted)]">No activity in this view yet. Run an engine or update your identity to populate the timeline.</p>
 			{:else}
 				<ol class="relative ml-1 border-l border-[var(--line)] pl-5">
 					{#each filtered as item (item.id)}
@@ -155,10 +155,10 @@
 								<Icon name={item.icon} size={11} />
 							</span>
 							<div class="flex flex-wrap items-start justify-between gap-1">
-								<p class="text-[11.5px] font-bold first-letter:uppercase text-[var(--ink)]">{item.title}</p>
-								<span class="text-[9.5px] tabular-nums text-[var(--muted)]">{when(item.at)}</span>
+								<p class="text-[12px] font-bold first-letter:uppercase text-[var(--ink)]">{item.title}</p>
+								<span class="text-[11px] tabular-nums text-[var(--muted)]">{when(item.at)}</span>
 							</div>
-							<p class="mt-0.5 text-[10.5px] text-[var(--muted)]">{item.detail}</p>
+							<p class="mt-0.5 text-[11px] text-[var(--muted)]">{item.detail}</p>
 						</li>
 					{/each}
 				</ol>

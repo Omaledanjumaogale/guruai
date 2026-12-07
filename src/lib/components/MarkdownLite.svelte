@@ -13,7 +13,7 @@
 
 	function inline(s: string): string {
 		return esc(s)
-			.replace(/`([^`]+)`/g, '<code class="rounded bg-ink-800 px-1.5 py-0.5 font-mono text-[12.5px] text-cyan-200">$1</code>')
+			.replace(/`([^`]+)`/g, '<code class="rounded bg-ink-800 px-1.5 py-0.5 font-mono text-[13px] text-cyan-200">$1</code>')
 			.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
 			.replace(/(^|\W)\*([^*]+)\*/g, "$1<em>$2</em>")
 			.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a class="text-indigo-300 underline" href="$2" target="_blank" rel="noreferrer">$1</a>');
@@ -71,10 +71,10 @@
 		{#if b.kind === "code"}
 			<div class="my-2 overflow-hidden rounded-lg border border-indigo-500/20">
 				<div class="flex items-center justify-between bg-ink-800/80 px-3 py-1.5">
-					<span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">{b.lang}</span>
+					<span class="font-mono text-[12px] uppercase tracking-wider text-slate-400">{b.lang}</span>
 					{@render codeaction?.(b.body)}
 				</div>
-				<pre class="overflow-x-auto bg-ink-950/80 p-3 font-mono text-[12.5px] leading-relaxed text-cyan-100">{b.body}</pre>
+				<pre class="overflow-x-auto bg-ink-950/80 p-3 font-mono text-[13px] leading-relaxed text-cyan-100">{b.body}</pre>
 			</div>
 		{:else}
 			{@html renderMd(b.body)}

@@ -1,9 +1,8 @@
 // Route render audit: every route must mount content and stay error-free
 // on desktop and mobile, in both themes. Run: node scripts/route-audit.mjs
-import { chromium } from "playwright-core";
+import { launchBrowser } from "./browser.mjs";
 
 const BASE = process.env.PRODUCTION_URL ?? "https://guruai.ewinproject.org";
-const exe = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 
 const { readdirSync } = await import("fs");
 const dirs = readdirSync("src/routes", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => "/" + d.name);
@@ -12,7 +11,7 @@ const routes = ["/", ...dirs.filter((d) => d !== "/auth")];
 
 const themes = ["dark", "light"];
 const failures = [];
-const browser = await chromium.launch({ executablePath: exe, headless: true });
+const browser = await launchBrowser();
 for (const theme of themes) {
 	const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 	const page = await context.newPage();

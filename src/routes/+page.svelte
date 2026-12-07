@@ -25,7 +25,7 @@
 	<header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--page-2)] backdrop-blur-xl">
 		<div class="marketing-wrap flex h-[66px] items-center justify-between gap-5">
 			<a href="/" aria-label="Guru AI home"><Logo size={33} tagline="Enterprise AI" /></a>
-			<nav class="hidden items-center gap-6 text-[12.5px] font-medium text-[var(--muted)] md:flex" aria-label="Product sections">
+			<nav class="hidden items-center gap-6 text-[13px] font-medium text-[var(--muted)] md:flex" aria-label="Product sections">
 				<a class="transition hover:text-[var(--ink)]" href="#story">Story</a>
 				<a class="transition hover:text-[var(--ink)]" href="#features">Platform</a>
 				<a class="transition hover:text-[var(--ink)]" href="#modules">Modules</a>
@@ -34,10 +34,10 @@
 			<div class="flex items-center gap-2.5">
 				<ThemeToggle />
 				{#if $account}
-					<a href="/home" class="guru-btn guru-btn-primary !py-2 !text-[12.5px]">Open workspace <span aria-hidden="true">→</span></a>
+					<a href="/home" class="guru-btn guru-btn-primary !py-2 !text-[13px]">Open workspace <span aria-hidden="true">→</span></a>
 				{:else}
-					<a href="/login" class="hidden text-[12.5px] font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)] sm:block">Sign in</a>
-					<a href="/login" class="guru-btn guru-btn-primary !py-2 !text-[12.5px]">Get started</a>
+					<a href="/login" class="text-[12px] font-semibold text-[var(--ink-soft)] transition hover:text-[var(--accent)] sm:text-[13px]">Sign in</a>
+					<a href="/login" class="guru-btn guru-btn-primary !px-3 !py-2 !text-[12px] sm:!px-4 sm:!text-[13px]"><span class="sm:hidden">Start</span><span class="hidden sm:inline">Get started</span></a>
 				{/if}
 			</div>
 		</div>
@@ -61,7 +61,7 @@
 					Every tool your team needs.<br />
 					<span class="italic text-[var(--accent)]">One intelligent workspace.</span>
 				</h1>
-				<p class="mt-6 max-w-xl text-[15px] leading-[1.75] text-[var(--muted)] sm:text-[16.5px]">
+				<p class="mt-6 max-w-xl text-[15px] leading-[1.75] text-[var(--muted)] sm:text-[16px]">
 					Chat, imagery, video, music, diagrams, research, transcripts and agents — harmonised under one identity, one design language and one audit trail. Built for teams that ship.
 				</p>
 				<div class="mt-8 flex flex-wrap items-center gap-3">
@@ -72,8 +72,8 @@
 					{#each TRUST as stat (stat.label)}
 						<div>
 							<dt class="sr-only">{stat.label}</dt>
-							<dd class="font-display text-[27px] leading-none text-[var(--ink)]">{stat.value}</dd>
-							<dd class="mt-1.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{stat.label}</dd>
+							<dd class="font-display text-[26px] leading-none text-[var(--ink)]">{stat.value}</dd>
+							<dd class="mt-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{stat.label}</dd>
 						</div>
 					{/each}
 				</dl>
@@ -85,15 +85,15 @@
 					<div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
 						<div class="flex items-center gap-2">
 							<span class="flex gap-1"><span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span><span class="h-2 w-2 rounded-full bg-[var(--amber-guru)]"></span><span class="h-2 w-2 rounded-full bg-[var(--green)]"></span></span>
-							<span class="ml-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Workspace overview</span>
+							<span class="ml-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Workspace overview</span>
 						</div>
-						<span class="guru-chip guru-chip-green !py-0.5 !text-[8.5px]">Live</span>
+						<span class="guru-chip guru-chip-green !py-0.5 !text-[11px]">Live</span>
 					</div>
 					<div class="mt-3 grid grid-cols-3 gap-2">
 						{#each [{ v: "28", l: "Modules" }, { v: "1.2k", l: "Runs" }, { v: "6", l: "Members" }] as metric (metric.l)}
 							<div class="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-2">
 								<p class="font-display text-[20px] leading-none text-[var(--ink)]">{metric.v}</p>
-								<p class="mt-1 text-[8.5px] font-bold uppercase tracking-[0.13em] text-[var(--muted)]">{metric.l}</p>
+								<p class="mt-1 text-[11px] font-bold uppercase tracking-[0.13em] text-[var(--muted)]">{metric.l}</p>
 							</div>
 						{/each}
 					</div>
@@ -102,21 +102,21 @@
 							<div class="flex items-center gap-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2">
 								<span class="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)]"><Icon name={row.icon} size={13} /></span>
 								<span class="min-w-0 flex-1">
-									<span class="block truncate text-[11px] font-semibold text-[var(--ink)]">{row.title}</span>
-									<span class="block truncate text-[9px] text-[var(--muted)]">{row.meta}</span>
+									<span class="block truncate text-[12px] font-semibold text-[var(--ink)]">{row.title}</span>
+									<span class="block truncate text-[11px] text-[var(--muted)]">{row.meta}</span>
 								</span>
-								<span class="text-[9px] font-semibold text-[var(--green)]">{row.state}</span>
+								<span class="text-[11px] font-semibold text-[var(--green)]">{row.state}</span>
 							</div>
 						{/each}
 					</div>
 					<div class="mt-3 flex items-center justify-between rounded-xl border border-[var(--sky-soft)] bg-[var(--sky-soft)] px-3 py-2.5">
 						<span class="flex items-center gap-2">
 							<Icon name="hub" size={14} />
-							<span class="text-[10.5px] font-bold text-[var(--ink)]">E-WIN Hub identity</span>
+							<span class="text-[11px] font-bold text-[var(--ink)]">E-WIN Hub identity</span>
 						</span>
-						<span class="flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-[var(--green)]"><span class="h-1.5 w-1.5 rounded-full bg-[var(--green)]"></span>Verified</span>
+						<span class="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--green)]"><span class="h-1.5 w-1.5 rounded-full bg-[var(--green)]"></span>Verified</span>
 					</div>
-					<div class="mt-3 flex items-center justify-between border-t border-[var(--line)] pt-2.5 text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">
+					<div class="mt-3 flex items-center justify-between border-t border-[var(--line)] pt-2.5 text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
 						<span>1 workspace · one set of keys</span>
 						<span class="text-[var(--accent)]">Audit on</span>
 					</div>
@@ -127,9 +127,9 @@
 
 	<div class="marketing-band py-5">
 		<div class="marketing-wrap flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-center sm:justify-between">
-			<p class="text-[9px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Harmonised from the tools you trust</p>
+			<p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Harmonised from the tools you trust</p>
 			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-				{#each ecosystem as name (name)}<span class="text-[11px] font-semibold tracking-tight text-[var(--ink-soft)] opacity-70">{name}</span>{/each}
+				{#each ecosystem as name (name)}<span class="text-[12px] font-semibold tracking-tight text-[var(--ink-soft)] opacity-70">{name}</span>{/each}
 			</div>
 		</div>
 	</div>
@@ -168,8 +168,8 @@
 							</picture>
 						</div>
 						<div class={i % 2 === 1 ? "lg:order-1" : ""}>
-							<p class="font-mono text-[10px] tracking-[0.28em] text-[var(--accent)]">STAGE {stage.step}</p>
-							<h3 id={`story-${stage.step}`} class="mt-3 text-[21px] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[25px]">{stage.title}</h3>
+							<p class="font-mono text-[11px] tracking-[0.28em] text-[var(--accent)]">STAGE {stage.step}</p>
+							<h3 id={`story-${stage.step}`} class="mt-3 text-[20px] font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[24px]">{stage.title}</h3>
 							<p class="mt-3 max-w-md text-[13.5px] leading-relaxed text-[var(--muted)] sm:text-[14.5px]">{stage.copy}</p>
 						</div>
 					</article>
@@ -185,7 +185,7 @@
 					<p class="eyebrow">Craft</p>
 					<h2 id="features-title" class="section-title mt-3">Depth where it matters.</h2>
 				</div>
-				<a href="/home" class="text-[12.5px] font-semibold text-[var(--accent)] transition hover:opacity-75">Explore all modules →</a>
+				<a href="/home" class="text-[13px] font-semibold text-[var(--accent)] transition hover:opacity-75">Explore all modules →</a>
 			</div>
 			<div class="mt-10 grid gap-5 md:grid-cols-3">
 				{#each FEATURES as feature (feature.title)}
@@ -205,8 +205,8 @@
 						</div>
 						<div class="p-5">
 							<h3 class="text-[15px] font-bold tracking-tight text-[var(--ink)]">{feature.title}</h3>
-							<p class="mt-2 text-[12.5px] leading-relaxed text-[var(--muted)]">{feature.copy}</p>
-							<a href={feature.href} class="mt-4 inline-flex items-center gap-1 text-[11.5px] font-bold text-[var(--accent)] hover:opacity-75">Open module <span aria-hidden="true">→</span></a>
+							<p class="mt-2 text-[13px] leading-relaxed text-[var(--muted)]">{feature.copy}</p>
+							<a href={feature.href} class="mt-4 inline-flex items-center gap-1 text-[12px] font-bold text-[var(--accent)] hover:opacity-75">Open module <span aria-hidden="true">→</span></a>
 						</div>
 					</article>
 				{/each}
@@ -221,7 +221,7 @@
 					<p class="eyebrow">The collection</p>
 					<h2 id="modules-title" class="section-title mt-3">{modules.length} modules. One grammar.</h2>
 				</div>
-				<p class="max-w-sm text-[12.5px] leading-relaxed text-[var(--muted)]">Every module shares the same prompts, keys, navigation and audit trail — so switching tools never means starting over.</p>
+				<p class="max-w-sm text-[13px] leading-relaxed text-[var(--muted)]">Every module shares the same prompts, keys, navigation and audit trail — so switching tools never means starting over.</p>
 			</div>
 			<ul class="mt-10 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
 				{#each modules as item (item.href)}
@@ -229,8 +229,8 @@
 						<a href={item.href} class="group flex h-full items-start gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3.5 transition hover:border-[var(--accent)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
 							<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--accent)]"><Icon name={item.href} size={14} /></span>
 							<span class="min-w-0">
-								<span class="block text-[12.5px] font-bold text-[var(--ink)]">{item.label}</span>
-								<span class="mt-0.5 block text-[10.5px] leading-relaxed text-[var(--muted)]">{item.blurb}</span>
+								<span class="block text-[13px] font-bold text-[var(--ink)]">{item.label}</span>
+								<span class="mt-0.5 block text-[11px] leading-relaxed text-[var(--muted)]">{item.blurb}</span>
 							</span>
 						</a>
 					</li>
@@ -259,9 +259,9 @@
 					<ol class="grid gap-3 sm:grid-cols-3">
 						{#each [{ n: "1", t: "Share your link", c: "Your permanent CB- code and E-WIN ID are ready the moment you join." }, { n: "2", t: "They join through it", c: "The referral locks in at signup — first link wins, forever." }, { n: "3", t: "Earn on every payment", c: "25% lands in your wallet automatically — renewals included." }] as step (step.n)}
 							<li class="guru-card p-4">
-								<span class="grid h-7 w-7 place-items-center rounded-full bg-[var(--green-soft)] text-[11px] font-extrabold text-[var(--green)]">{step.n}</span>
-								<h3 class="mt-2.5 text-[12.5px] font-bold text-[var(--ink)]">{step.t}</h3>
-								<p class="mt-1 text-[11px] leading-relaxed text-[var(--muted)]">{step.c}</p>
+								<span class="grid h-7 w-7 place-items-center rounded-full bg-[var(--green-soft)] text-[12px] font-extrabold text-[var(--green)]">{step.n}</span>
+								<h3 class="mt-2.5 text-[13px] font-bold text-[var(--ink)]">{step.t}</h3>
+								<p class="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">{step.c}</p>
 							</li>
 						{/each}
 					</ol>
@@ -286,8 +286,8 @@
 					{#each [{ icon: "security", title: "Role-based access", copy: "Member, Manager and Admin roles with granular permissions and reviewed elevation requests." }, { icon: "activity", title: "Audited decisions", copy: "Role changes, plan grants, announcements and account actions are recorded with actor and reason." }, { icon: "inbox", title: "Private support", copy: "Members message the team in their own threads; nothing is exposed to other accounts." }, { icon: "connectors", title: "Owned credentials", copy: "Keys live in the Connector Vault; the Reverse API Lab can discover them in your own repositories." }] as item (item.title)}
 						<li class="guru-card p-4">
 							<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]"><Icon name={item.icon} size={15} /></span>
-							<h3 class="mt-3 text-[13px] font-bold text-[var(--ink)]">{item.title}</h3>
-							<p class="mt-1.5 text-[11.5px] leading-relaxed text-[var(--muted)]">{item.copy}</p>
+							<h3 class="mt-3 text-[13.5px] font-bold text-[var(--ink)]">{item.title}</h3>
+							<p class="mt-1.5 text-[12px] leading-relaxed text-[var(--muted)]">{item.copy}</p>
 						</li>
 					{/each}
 				</ul>
@@ -302,7 +302,7 @@
 			<div class="relative">
 				<p class="eyebrow justify-center">Start here</p>
 				<h2 class="section-title mx-auto mt-3 max-w-xl !text-white">Bring your tools together this afternoon.</h2>
-				<p class="mx-auto mt-3 max-w-lg text-[13px] leading-relaxed text-slate-400">Create an account with your E-WIN identity, connect one engine, and the rest of the workspace is already waiting.</p>
+				<p class="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-slate-400">Create an account with your E-WIN identity, connect one engine, and the rest of the workspace is already waiting.</p>
 				<div class="mt-7 flex flex-wrap justify-center gap-3">
 					<a href="/login" class="guru-btn guru-btn-primary !px-5 !py-3">Create your account</a>
 					<a href="/home" class="guru-btn guru-btn-light !px-5 !py-3">Explore the workspace</a>
@@ -315,13 +315,13 @@
 		<div class="marketing-wrap flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
 			<div class="max-w-xs">
 				<Logo size={32} tagline="Enterprise AI" />
-				<p class="mt-3 text-[11.5px] leading-relaxed text-[var(--muted)]">The harmonised enterprise AI workspace. Part of the E-WIN ecosystem. Built with SvelteKit, Convex and Cloudflare.</p>
+				<p class="mt-3 text-[12px] leading-relaxed text-[var(--muted)]">The harmonised enterprise AI workspace. Part of the E-WIN ecosystem. Built with SvelteKit, Convex and Cloudflare.</p>
 				<div class="mt-3 flex items-center gap-2">
-					<span class="guru-chip guru-chip-sky !py-0.5 !text-[8px]">E-WIN identity</span>
-					<span class="guru-chip !py-0.5 !text-[8px]">Installable PWA</span>
+					<span class="guru-chip guru-chip-sky !py-0.5 !text-[11px]">E-WIN identity</span>
+					<span class="guru-chip !py-0.5 !text-[11px]">Installable PWA</span>
 				</div>
 			</div>
-			<nav class="grid grid-cols-2 gap-x-12 gap-y-2 text-[11.5px] text-[var(--muted)] sm:grid-cols-3" aria-label="Footer">
+			<nav class="grid grid-cols-2 gap-x-12 gap-y-2 text-[12px] text-[var(--muted)] sm:grid-cols-3" aria-label="Footer">
 				<a class="hover:text-[var(--ink)]" href="/home">Dashboard</a>
 				<a class="hover:text-[var(--ink)]" href="/chat">Chat</a>
 				<a class="hover:text-[var(--ink)]" href="/images">Image Studio</a>
@@ -333,7 +333,7 @@
 				<a class="hover:text-[var(--ink)]" href="/admin">Admin</a>
 			</nav>
 		</div>
-		<div class="marketing-wrap mt-8 flex flex-col gap-2 border-t border-[var(--line)] pt-5 text-[10px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+		<div class="marketing-wrap mt-8 flex flex-col gap-2 border-t border-[var(--line)] pt-5 text-[11px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
 			<p>© {new Date().getFullYear()} Guru AI · E-WIN Project. All rights reserved.</p>
 			<p class="flex items-center gap-2">SvelteKit · Convex · Cloudflare Pages <ThemeToggle /></p>
 		</div>

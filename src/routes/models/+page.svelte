@@ -28,7 +28,7 @@
 	}
 </script>
 
-<PageHeader title="🧠 Model Hub" blurb="The routing engine, harmonized from Not Diamond: every task is sent to the strongest model you actually have connected.">
+<PageHeader title="Model Hub" blurb="The routing engine, harmonized from Not Diamond: every task is sent to the strongest model you actually have connected.">
 	<button class="guru-btn guru-btn-ghost" onclick={clearRules}>Reset to auto-fit</button>
 </PageHeader>
 
@@ -40,7 +40,7 @@
 				{@const rule = (rules as any[]).find((r) => r.task === t.id)}
 				<div class="flex flex-wrap items-center gap-2 rounded-lg bg-ink-850/60 p-2.5">
 					<span class="min-w-28 max-w-full truncate text-sm text-slate-200">{t.label}</span>
-					<span class="text-[10px] uppercase text-slate-500">{rule ? "rule" : "auto"}</span>
+					<span class="text-[11px] uppercase text-slate-500">{rule ? "rule" : "auto"}</span>
 					<select
 						class="guru-input !w-auto !max-w-full !min-w-0 !py-1 text-xs"
 						value={rule ? `${rule.provider}|${rule.model}` : ""}
@@ -71,8 +71,8 @@
 					<p class="text-sm text-slate-200">→ <strong class="text-indigo-300">{preview.provider}:{preview.model}</strong></p>
 					<p class="mt-1 text-xs text-slate-500">{preview.reason}</p>
 					{#if preview.ranked.length > 1}
-						<p class="mt-2 text-[10px] uppercase tracking-wider text-slate-600">Fallback chain</p>
-						<p class="text-[11px] text-slate-400">{preview.ranked.slice(1).map((r) => r.provider).join(" → ") || "none"}</p>
+						<p class="mt-2 text-[11px] uppercase tracking-wider text-slate-600">Fallback chain</p>
+						<p class="text-[12px] text-slate-400">{preview.ranked.slice(1).map((r) => r.provider).join(" → ") || "none"}</p>
 					{/if}
 				</div>
 			{/if}

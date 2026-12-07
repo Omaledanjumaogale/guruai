@@ -42,7 +42,7 @@
 	}
 </script>
 
-<PageHeader title="🔍 Keyword Intelligence" blurb="A seed keyword expands into the questions, prepositions and comparisons real searchers use — harmonized from AnswerThePublic." />
+<PageHeader title="Keyword Intelligence" blurb="A seed keyword expands into the questions, prepositions and comparisons real searchers use — harmonized from AnswerThePublic." />
 
 <BrandBanner name="keywords" />
 
@@ -81,7 +81,7 @@
 						<p class="text-xs font-bold uppercase text-slate-500">{w}</p>
 						<ul class="mt-1 space-y-0.5">
 							{#each (list as string[]) as q (q)}
-								<li class="rounded bg-ink-850/60 px-2 py-1 text-[13px] text-slate-300">{q}</li>
+								<li class="rounded bg-ink-850/60 px-2 py-1 text-[13.5px] text-slate-300">{q}</li>
 							{/each}
 						</ul>
 					</div>
@@ -90,17 +90,17 @@
 			<div class="guru-card p-5">
 				<h2 class="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-300">⇄ Prepositions</h2>
 				{#each Object.entries(result.prepositions) as [w, list] (w)}
-					<p class="mb-1 text-[13px] text-slate-300"><span class="font-semibold text-slate-500">{w}</span> — {(list as string[]).join(" · ")}</p>
+					<p class="mb-1 text-[13.5px] text-slate-300"><span class="font-semibold text-slate-500">{w}</span> — {(list as string[]).join(" · ")}</p>
 				{/each}
 			</div>
 			<div class="guru-card p-5">
 				<h2 class="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-amber-300">⚖ Comparisons & modifiers</h2>
 				{#each Object.entries(result.comparisons) as [w, list] (w)}
-					<p class="mb-1 text-[13px] text-slate-300"><span class="font-semibold text-slate-500">{w}</span> — {(list as string[]).join(" · ")}</p>
+					<p class="mb-1 text-[13.5px] text-slate-300"><span class="font-semibold text-slate-500">{w}</span> — {(list as string[]).join(" · ")}</p>
 				{/each}
 				<div class="mt-2 flex flex-wrap gap-1">
 					{#each result.modifiers as q (q)}
-						<span class="rounded bg-ink-850/70 px-2 py-0.5 text-[11px] text-slate-400">{q}</span>
+						<span class="rounded bg-ink-850/70 px-2 py-0.5 text-[12px] text-slate-400">{q}</span>
 					{/each}
 				</div>
 			</div>

@@ -77,20 +77,20 @@
 	}
 </script>
 
-<PageHeader title="🏪 Plan & entitlements" blurb="Your plan decides what the workspace unlocks. Engines still run on keys you own." />
+<PageHeader title="Plan & entitlements" blurb="Your plan decides what the workspace unlocks. Engines still run on keys you own." />
 
 <div class="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-3">
 	<span class="grid h-8 w-8 place-items-center rounded-lg bg-[var(--sky-soft)] text-[var(--sky)]" aria-hidden="true">◎</span>
-	<p class="min-w-0 flex-1 text-[11.5px] leading-relaxed text-[var(--muted)]">
+	<p class="min-w-0 flex-1 text-[12px] leading-relaxed text-[var(--muted)]">
 		<strong class="text-[var(--ink)]">Local entitlement record.</strong> E-WIN central wallet billing is not active for Guru AI, so this page cannot create a charge. Central balances and receipts live in the E-WIN Hub.
 	</p>
-	<a class="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--sky)] hover:underline" href="/hub">Hub connection →</a>
+	<a class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--sky)] hover:underline" href="/hub">Hub connection →</a>
 </div>
 
 <section class="grid gap-3 sm:grid-cols-3">
 	{#if current}
 		<div class="guru-card p-5 sm:col-span-2">
-			<p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Current plan</p>
+			<p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Current plan</p>
 			<h2 class="mt-1 text-2xl font-bold tracking-tight text-[var(--ink)]">{current.name}</h2>
 			<p class="mt-1 text-sm text-[var(--ink-soft)]">{current.priceLabel}</p>
 			<p class="mt-2 text-xs text-[var(--muted)]">
@@ -130,14 +130,14 @@
 					<div class="flex items-start justify-between gap-2">
 						<div>
 							<h3 class="text-base font-semibold text-[var(--ink)]">{plan.name}</h3>
-							<p class="text-[11px] text-[var(--muted)]">{plan.priceLabel}</p>
+							<p class="text-[12px] text-[var(--muted)]">{plan.priceLabel}</p>
 						</div>
 						{#if current?.key === plan.key}<span class="guru-chip border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]">Current</span>{/if}
 					</div>
 					<p class="mt-2 text-xs leading-relaxed text-[var(--ink-soft)]">{plan.description}</p>
 					<ul class="mt-3 space-y-1">
 						{#each plan.entitlements as feature (feature)}
-							<li class="text-[11px] text-[var(--ink-soft)]">✓ {FEATURE_LABELS[feature] ?? feature}</li>
+							<li class="text-[12px] text-[var(--ink-soft)]">✓ {FEATURE_LABELS[feature] ?? feature}</li>
 						{/each}
 					</ul>
 				</article>
@@ -184,7 +184,7 @@
 						</li>
 					{/each}
 				</ul>
-				<p class="mt-3 text-[11px] text-[var(--muted)]">Cancel a plan from the admin console → Accounts, or ask the member to contact support.</p>
+				<p class="mt-3 text-[12px] text-[var(--muted)]">Cancel a plan from the admin console → Accounts, or ask the member to contact support.</p>
 			{/if}
 		</div>
 	</section>
@@ -198,13 +198,13 @@
 		<div class="guru-card p-5">
 			<p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Available balance</p>
 			<p class="mt-1 text-2xl font-extrabold text-[var(--ink)]">{naira(wallet.balanceNaira)}</p>
-			<p class="mt-1 text-[11px] text-[var(--muted)]">{naira(wallet.lifetimeNaira)} lifetime · {wallet.downlineCount} downline</p>
+			<p class="mt-1 text-[12px] text-[var(--muted)]">{naira(wallet.lifetimeNaira)} lifetime · {wallet.downlineCount} downline</p>
 			<a class="guru-btn guru-btn-primary mt-3" href="/wallet">Open earnings wallet</a>
 		</div>
 		<div class="guru-card p-5 md:col-span-2">
 			<p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Your permanent referral link</p>
-			<code class="mt-2 block break-all rounded-md bg-[var(--surface-2)] px-2 py-1.5 font-mono text-[12px] text-[var(--ink)]">{wallet.refLink}</code>
-			<p class="mt-2 text-[11px] leading-relaxed text-[var(--muted)]">
+			<code class="mt-2 block break-all rounded-md bg-[var(--surface-2)] px-2 py-1.5 font-mono text-[13px] text-[var(--ink)]">{wallet.refLink}</code>
+			<p class="mt-2 text-[12px] leading-relaxed text-[var(--muted)]">
 				Share it and earn <strong class="text-[var(--green)]">25% of every payment</strong> your downline makes — automatically, every renewal, credited to your wallet.
 			</p>
 		</div>
@@ -218,7 +218,7 @@
 				<li class="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
 					<span class="min-w-0 truncate"><strong class="text-[var(--ink)]">{payout.email}</strong> <span class="text-[var(--muted)]">{payout.ewinId}</span></span>
 					<span class="font-semibold text-[var(--ink)]">{naira(payout.amountNaira)}</span>
-					<button class="guru-btn guru-btn-ghost !px-2.5 !py-1 !text-[11px]" onclick={() => settle(payout.id)} disabled={busy === `payout:${payout.id}`}>
+					<button class="guru-btn guru-btn-ghost !px-2.5 !py-1 !text-[12px]" onclick={() => settle(payout.id)} disabled={busy === `payout:${payout.id}`}>
 						{busy === `payout:${payout.id}` ? "Settling…" : "Mark fulfilled"}
 					</button>
 				</li>

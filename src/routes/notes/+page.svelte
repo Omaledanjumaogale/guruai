@@ -47,7 +47,7 @@
 	}
 </script>
 
-<PageHeader title="🖊️ Notes" blurb="Fast capture with pins, colors, tags and instant search — the Keep experience, saved to your workspace.">
+<PageHeader title="Notes" blurb="Fast capture with pins, colors, tags and instant search — the Keep experience, saved to your workspace.">
 	<button class="guru-btn guru-btn-primary" onclick={quickCreate}>＋ New note</button>
 </PageHeader>
 
@@ -80,10 +80,10 @@
 					<h3 class="text-sm font-semibold text-slate-100">{n.title || "Untitled"}</h3>
 					<span class="text-xs text-amber-300">{n.pinned ? "★" : ""}</span>
 				</div>
-				<p class="mt-1 line-clamp-5 whitespace-pre-wrap text-[13px] leading-relaxed text-slate-300/90">{n.body}</p>
+				<p class="mt-1 line-clamp-5 whitespace-pre-wrap text-[13.5px] leading-relaxed text-slate-300/90">{n.body}</p>
 				<div class="mt-2 flex flex-wrap gap-1">
 					{#each n.tags ?? [] as t (t)}
-						<span class="rounded bg-black/25 px-1.5 py-0.5 text-[10px] text-indigo-200">#{t}</span>
+						<span class="rounded bg-black/25 px-1.5 py-0.5 text-[11px] text-indigo-200">#{t}</span>
 					{/each}
 				</div>
 			</button>

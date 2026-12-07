@@ -57,19 +57,23 @@ export const probe = action({
 		}
 		const started = Date.now();
 		const controller = new AbortController();
-		const timer = setTimeout(() => controller.abort(), 6000);
+		const timer = setTimeout(() => controller.abort(), 8000);
 		try {
-			const response = await fetch(hubSiteUrl() + "/health", {
+			// Better Auth exposes a dependency-free liveness route on the hub site.
+			// /health is not served by the hub's Convex site and would hang.
+			const response = await fetch(hubSiteUrl() + "/api/auth/ok", {
 				headers: { Accept: "application/json" },
 				signal: controller.signal
 			});
+			const payload = (await response.json().catch(() => null)) as { ok?: boolean } | null;
 			return {
-				reachable: response.ok,
+				reachable: response.ok && payload?.ok === true,
 				configured: true,
 				status: response.status,
 				latencyMs: Date.now() - started,
 				checkedAt: Date.now(),
-				site: hubSiteUrl()
+				site: hubSiteUrl(),
+				endpoint: hubSiteUrl() + "/api/auth/ok"
 			};
 		} catch {
 			return {
@@ -78,7 +82,8 @@ export const probe = action({
 				status: 0,
 				latencyMs: Date.now() - started,
 				checkedAt: Date.now(),
-				site: hubSiteUrl()
+				site: hubSiteUrl(),
+				endpoint: hubSiteUrl() + "/api/auth/ok"
 			};
 		} finally {
 			clearTimeout(timer);

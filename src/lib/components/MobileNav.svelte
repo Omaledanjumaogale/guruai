@@ -21,14 +21,14 @@
 				<a
 					href={item.href}
 					aria-current={active ? "page" : undefined}
-					class="relative flex flex-col items-center gap-1 px-1 py-2.5 text-[9.5px] font-semibold tracking-wide {active
+					class="relative flex flex-col items-center gap-1 px-1 py-2.5 text-[11px] font-semibold tracking-wide {active
 						? 'text-[var(--accent)]'
 						: 'text-[var(--muted)]'}"
 				>
 					<span class="flex h-6 w-9 items-center justify-center rounded-full {active ? 'bg-[var(--accent-soft)]' : ''}">
 						<Icon name={item.href} size={17} />
 					</span>
-					<span class="truncate">{item.label === "Dashboard" ? "Home" : item.label}</span>
+					<span class="truncate">{item.label === "Mission Control" ? "Home" : item.label === "Image Studio" ? "Images" : item.label}</span>
 					{#if item.href === "/inbox" && $S_inbox}
 						<span class="absolute right-[27%] top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--sky)]"></span>
 					{/if}

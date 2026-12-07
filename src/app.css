@@ -174,7 +174,7 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 	margin-left: 0.09em;
 }
 .logo-tag {
-	font-size: 9.5px;
+	font-size: 10.5px;
 	font-weight: 700;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
@@ -202,7 +202,7 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
-	font-size: 10.5px;
+	font-size: 11px;
 	letter-spacing: 0.22em;
 	text-transform: uppercase;
 	color: var(--accent);
@@ -261,7 +261,7 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 	border: 1px solid var(--line);
 	border-radius: 999px;
 	padding: 0.24rem 0.65rem;
-	font-size: 10.5px;
+	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.045em;
 	text-transform: uppercase;
@@ -299,7 +299,7 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 	gap: 0.5rem;
 	border-radius: 11px;
 	font-weight: 700;
-	font-size: 13.5px;
+	font-size: 14px;
 	letter-spacing: -0.005em;
 	padding: 0.62rem 1.05rem;
 	transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
@@ -357,7 +357,7 @@ html[data-theme="light"] .guru-btn {
 	border: 1px solid var(--line);
 	border-radius: 11px;
 	padding: 0.68rem 0.9rem;
-	font-size: 13.5px;
+	font-size: 14px;
 	color: var(--ink);
 	outline: none;
 	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
@@ -370,7 +370,7 @@ html[data-theme="light"] .guru-btn {
 .guru-input::placeholder { color: color-mix(in srgb, var(--muted) 78%, transparent); }
 .guru-label {
 	display: block;
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 800;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -457,7 +457,7 @@ html[data-theme="light"] .guru-btn {
 @media (max-width: 400px) {
 	.marketing-wrap { padding-inline: 18px; }
 	.display { font-size: 2.55rem; }
-	.guru-btn { font-size: 13px; }
+	.guru-btn { font-size: 13.5px; }
 }
 /* ------------------------------------------------------------------- nav ---- */
 .nav-item {
@@ -466,7 +466,7 @@ html[data-theme="light"] .guru-btn {
 	gap: 0.65rem;
 	border-radius: 10px;
 	padding: 0.46rem 0.6rem;
-	font-size: 13px;
+	font-size: 13.5px;
 	font-weight: 500;
 	color: var(--muted);
 	transition: background 0.14s ease, color 0.14s ease;
@@ -484,7 +484,7 @@ html[data-theme="light"] .guru-btn {
 .nav-section {
 	margin: 1.05rem 0 0.35rem;
 	padding-inline: 0.6rem;
-	font-size: 9.5px;
+	font-size: 10.5px;
 	font-weight: 800;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;

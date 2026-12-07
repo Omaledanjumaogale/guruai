@@ -23,14 +23,11 @@
 	// Granular manager permissions still govern the admin console itself.
 	const isAdmin = $derived(me?.account?.role === "admin");
 	const onAdmin = $derived(current === "/admin" || current.startsWith("/admin/"));
-	const section = $derived(
+	const activeNav = $derived(
 		NAV.filter((n) => (n.href === "/" ? current === "/" : current === n.href || current.startsWith(`${n.href}/`)))
 			.sort((a, b) => b.href.length - a.href.length)[0]
-			? `${NAV.find((n) => current === n.href || current.startsWith(`${n.href}/`))?.emoji ?? ""} ${NAV.find((n) => current === n.href || current.startsWith(`${n.href}/`))?.label ?? ""}`
-			: onAdmin
-				? "Admin console"
-				: "Workspace"
 	);
+	const section = $derived(activeNav?.label ?? (onAdmin ? "Admin console" : "Workspace"));
 
 	function visible(item: (typeof NAV)[number]): boolean {
 		if (item.authOnly && !$session) return false;
@@ -73,7 +70,7 @@
 		<a href={$account ? "/home" : "/"} class="min-w-0" aria-label="Guru AI home">
 			<Logo size={34} tagline="Enterprise AI" />
 		</a>
-		<a href="/" class="rounded-lg border border-[var(--line)] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.13em] text-[var(--muted)] transition hover:border-[var(--line-strong)] hover:text-[var(--ink)]" title="Open the public Guru AI site">Site</a>
+		<a href="/" class="rounded-lg border border-[var(--line)] px-2 py-1 text-[11px] font-bold uppercase tracking-[0.13em] text-[var(--muted)] transition hover:border-[var(--line-strong)] hover:text-[var(--ink)]" title="Open the public Guru AI site">Site</a>
 	</div>
 
 	<div class="px-3 pt-3">
@@ -83,7 +80,7 @@
 		>
 			<Icon name="keywords" size={14} />
 			<span class="flex-1">Search &amp; commands</span>
-			<kbd class="rounded border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[9.5px] text-[var(--muted)]">Ctrl K</kbd>
+			<kbd class="rounded border border-[var(--line)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">Ctrl K</kbd>
 		</button>
 	</div>
 
@@ -98,9 +95,9 @@
 					title={item.blurb}
 				>
 					<span class="nav-icon"><Icon name={item.href} size={15} /></span>
-					<span class="flex-1 truncate"><span class="mr-1.5" aria-hidden="true">{item.emoji}</span>{item.label}</span>
+					<span class="flex-1 truncate">{item.label}</span>
 					{#if badge(item) > 0}
-						<span class="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-white" aria-label={`${badge(item)} unread`}>
+						<span class="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[11px] font-extrabold leading-none text-white" aria-label={`${badge(item)} unread`}>
 							{badge(item) > 9 ? "9+" : badge(item)}
 						</span>
 					{/if}
@@ -116,23 +113,23 @@
 		>
 			<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--sky-soft)] text-[var(--sky)]"><Icon name="hub" size={14} /></span>
 			<span class="min-w-0 flex-1">
-				<span class="block text-[11px] font-bold text-[var(--ink)]">E-WIN Hub</span>
-				<span class="block truncate text-[9.5px] uppercase tracking-[0.12em] text-[var(--muted)]">Ecosystem identity</span>
+				<span class="block text-[12px] font-bold text-[var(--ink)]">E-WIN Hub</span>
+				<span class="block truncate text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">Ecosystem identity</span>
 			</span>
 			<span class="text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--sky)]" aria-hidden="true">→</span>
 		</a>
 
 		{#if $account}
 			<a href="/profile" class="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-[var(--surface-2)]">
-				<span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[10.5px] font-extrabold text-[var(--accent)]" aria-hidden="true">{initials($account.name ?? $account.email)}</span>
+				<span class="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[11px] font-extrabold text-[var(--accent)]" aria-hidden="true">{initials($account.name ?? $account.email)}</span>
 				<span class="min-w-0 flex-1">
-					<span class="block truncate text-[11.5px] font-bold text-[var(--ink)]">{$account.name ?? $account.email}</span>
-					<span class="block truncate text-[9.5px] uppercase tracking-[0.12em] text-[var(--muted)]">{me?.account?.role === "admin" ? "Enterprise workspace" : (me?.plan?.name ?? $account.role)}</span>
+					<span class="block truncate text-[12px] font-bold text-[var(--ink)]">{$account.name ?? $account.email}</span>
+					<span class="block truncate text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">{me?.account?.role === "admin" ? "Enterprise workspace" : (me?.plan?.name ?? $account.role)}</span>
 				</span>
 			</a>
 			<div class="flex items-center justify-between px-1.5">
-				<a href="/settings" class="text-[10.5px] text-[var(--muted)] transition hover:text-[var(--ink)]">Settings</a>
-				<button class="text-[10.5px] text-[var(--muted)] transition hover:text-[var(--accent)]" onclick={() => logout()}>Sign out</button>
+				<a href="/settings" class="text-[11px] text-[var(--muted)] transition hover:text-[var(--ink)]">Settings</a>
+				<button class="text-[11px] text-[var(--muted)] transition hover:text-[var(--accent)]" onclick={() => logout()}>Sign out</button>
 			</div>
 		{:else}
 			<a href="/login" class="guru-btn guru-btn-primary w-full !py-2 !text-xs">
@@ -158,20 +155,20 @@
 	</a>
 	<a
 		href="/home"
-		class="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--ink)] sm:inline-flex"
+		class="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--ink)] sm:inline-flex"
 		title="Go to your Guru AI home"
 	>
 		<Icon name="home" size={14} />
 		Home
 	</a>
 	<span class="hidden h-4 w-px bg-[var(--line)] md:block" aria-hidden="true"></span>
-	<span class="hidden truncate text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)] md:block">{section}</span>
+	<span class="hidden truncate text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)] md:block">{section}</span>
 
 	<div class="ml-auto flex items-center gap-1.5 sm:gap-2">
 		{#if isAdmin}
 			<a
 				href={onAdmin ? "/home" : "/admin"}
-				class="inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[10px] font-extrabold uppercase tracking-[0.1em] transition {onAdmin
+				class="inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-extrabold uppercase tracking-[0.1em] transition {onAdmin
 					? 'border-[var(--green)]/35 bg-[var(--green-soft)] text-[var(--green)] hover:border-[var(--green)]'
 					: 'border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent)] hover:border-[var(--accent)]'}"
 				aria-label={onAdmin ? "Return to user view" : "Open Admin Console"}
@@ -188,11 +185,11 @@
 				<Icon name="notifications" size={16} />
 			</a>
 			<a href="/profile" class="hidden h-9 items-center gap-2 rounded-lg border border-[var(--line)] pl-1 pr-2.5 transition hover:border-[var(--line-strong)] sm:inline-flex" aria-label="Open your profile">
-				<span class="grid h-7 w-7 place-items-center rounded-md bg-[var(--accent-soft)] text-[9.5px] font-extrabold text-[var(--accent)]" aria-hidden="true">{initials($account.name ?? $account.email)}</span>
-				<span class="max-w-[92px] truncate text-[10.5px] font-semibold text-[var(--ink-soft)]">{$account.name?.split(" ")[0] ?? "Account"}</span>
+				<span class="grid h-7 w-7 place-items-center rounded-md bg-[var(--accent-soft)] text-[11px] font-extrabold text-[var(--accent)]" aria-hidden="true">{initials($account.name ?? $account.email)}</span>
+				<span class="max-w-[92px] truncate text-[11px] font-semibold text-[var(--ink-soft)]">{$account.name?.split(" ")[0] ?? "Account"}</span>
 			</a>
 		{:else}
-			<a href="/login" class="guru-btn guru-btn-primary !px-3 !py-1.5 !text-[11px]">Sign in</a>
+			<a href="/login" class="guru-btn guru-btn-primary !px-3 !py-1.5 !text-[12px]">Sign in</a>
 		{/if}
 	</div>
 </header>

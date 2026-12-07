@@ -12,7 +12,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "convex:dev": "convex dev",
     "convex:deploy": "convex deploy",
-    "deploy": "npm run build && wrangler pages deploy build --project-name guruai --branch main --commit-dirty true",
+    "deploy": "npm run build && wrangler pages deploy build --project-name guruai --branch master --commit-dirty true",
     "assets:generate": "node scripts/generate-artwork.mjs",
     "assets:build": "node scripts/build-assets.mjs",
     "assets:unique": "node scripts/check-asset-uniqueness.mjs",
@@ -21,14 +21,14 @@
     "production:verify": "node scripts/verify-production.mjs",
     "postinstall": "svelte-kit sync",
     "verify:platform": "node scripts/verify-platform.mjs",
-    "audit:width": "node scripts/width-audit.mjs"
+    "audit:width": "node scripts/width-audit.mjs",
+    "audit:routes": "node scripts/route-audit.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.8",
     "@sveltejs/kit": "^2.20.0",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",
     "@tailwindcss/vite": "^4.1.0",
-    "lighthouse": "^13.7.0",
     "playwright-core": "^1.65.2",
     "sharp": "^0.35.5",
     "svelte": "^5.25.0",

@@ -53,7 +53,7 @@
 					<div class="max-w-xl">
 						<p class="eyebrow" style="color:#ff9ca4">${slide.eyebrow}</p>
 						<h2 class="mt-2.5 font-display text-[26px] leading-[1.06] tracking-[-0.015em] sm:text-[34px] lg:text-[40px]" style="color:#ffffff">${slide.title}</h2>
-						<p class="mt-3 hidden max-w-md text-[12.5px] leading-relaxed sm:block" style="color:rgba(255,255,255,.72)">${slide.copy}</p>
+						<p class="mt-3 hidden max-w-md text-[13px] leading-relaxed sm:block" style="color:rgba(255,255,255,.72)">${slide.copy}</p>
 						<a href={slide.href} class="guru-btn guru-btn-primary mt-5">${slide.cta} <span aria-hidden="true">→</span></a>
 					</div>
 				</div>
@@ -74,7 +74,7 @@
 			{/each}
 		</div>
 		<div class="flex items-center gap-2">
-			<span class="text-[10.5px] tabular-nums text-[var(--muted)]" aria-live="polite">{index + 1} / {total}</span>
+			<span class="text-[11px] tabular-nums text-[var(--muted)]" aria-live="polite">{index + 1} / {total}</span>
 			<button class="rounded-lg border border-[var(--line)] p-1.5 text-[var(--ink-soft)] transition hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)]" onclick={() => go(index - 1)} aria-label="Previous highlight">
 				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
 			</button>

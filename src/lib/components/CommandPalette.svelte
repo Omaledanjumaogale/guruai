@@ -2,6 +2,7 @@
 	import { NAV } from "../nav";
 	import { paletteOpen } from "../stores";
 	import { goto } from "$app/navigation";
+	import Icon from "./Icon.svelte";
 
 	const open = $derived($paletteOpen);
 	let query = $state("");
@@ -31,9 +32,9 @@
 			<div class="max-h-80 overflow-y-auto border-t border-indigo-500/10 p-2">
 				{#each results as item (item.href)}
 					<button class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-indigo-500/15" onclick={() => go(item.href)}>
-						<span class="w-5 text-center text-indigo-300">{item.icon}</span>
+						<span class="grid w-5 place-items-center text-indigo-300"><Icon name={item.href} size={15} /></span>
 						<div>
-							<p class="text-sm font-medium text-slate-100"><span class="mr-1.5" aria-hidden="true">{item.emoji}</span>{item.label}</p>
+							<p class="text-sm font-medium text-slate-100">{item.label}</p>
 							<p class="text-xs text-slate-500">{item.blurb}</p>
 						</div>
 					</button>

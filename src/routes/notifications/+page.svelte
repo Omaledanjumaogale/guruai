@@ -71,7 +71,7 @@
 	}
 </script>
 
-<PageHeader title="⚡ Notifications" blurb="Security alerts, support replies, plan changes and reviewed announcements — all in one feed.">
+<PageHeader title="Notifications" blurb="Security alerts, support replies, plan changes and reviewed announcements — all in one feed.">
 	{#if $session}<button class="guru-btn guru-btn-ghost" onclick={markAll} disabled={busy || (feed?.unread ?? 0) === 0}>Mark all read</button>{/if}
 </PageHeader>
 
@@ -79,8 +79,8 @@
 	<section class="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-3">
 		<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--green-soft)] text-[var(--green)]" aria-hidden="true">🔔</span>
 		<div class="min-w-0 flex-1">
-			<p class="text-[12.5px] font-bold text-[var(--ink)]">Push alerts on every device</p>
-			<p class="text-[11px] text-[var(--muted)]">Messages, security notices and announcements reach your phone and desktop instantly — even when the app is closed. Use the bell in the header to enable this device.</p>
+			<p class="text-[13px] font-bold text-[var(--ink)]">Push alerts on every device</p>
+			<p class="text-[12px] text-[var(--muted)]">Messages, security notices and announcements reach your phone and desktop instantly — even when the app is closed. Use the bell in the header to enable this device.</p>
 		</div>
 		<PushBell />
 	</section>
@@ -100,7 +100,7 @@
 						<button role="tab" aria-selected={filter === tab.key} class="rounded-lg px-2.5 py-1 text-xs transition {filter === tab.key ? 'bg-indigo-500/20 text-indigo-100' : 'text-slate-400 hover:bg-white/5'}" onclick={() => (filter = tab.key as any)}>{tab.label}</button>
 					{/each}
 				</div>
-				<span class="text-[11px] text-slate-500">{feed?.unread ?? 0} unread</span>
+				<span class="text-[12px] text-slate-500">{feed?.unread ?? 0} unread</span>
 			</div>
 
 			{#if !feed}
@@ -122,7 +122,7 @@
 									{#if !note.readAt}<span class="h-1.5 w-1.5 rounded-full bg-indigo-400" aria-label="Unread"></span>{/if}
 								</div>
 								<p class="text-xs leading-relaxed text-slate-400">{note.body}</p>
-								<div class="mt-1 flex items-center gap-3 text-[10px] text-slate-600">
+								<div class="mt-1 flex items-center gap-3 text-[11px] text-slate-600">
 									<span>{new Date(note.createdAt).toLocaleString()}</span>
 									{#if note.href}<a class="text-indigo-300 hover:underline" href={note.href} onclick={() => markRead(note._id)}>Open</a>{/if}
 									{#if !note.readAt}<button class="hover:text-slate-300" onclick={() => markRead(note._id)}>Mark read</button>{/if}
@@ -143,13 +143,13 @@
 						<input type="checkbox" class="mt-0.5 h-4 w-4 accent-indigo-500" bind:checked={form[pref.key as keyof typeof form]} />
 						<span>
 							<span class="block text-xs font-medium text-slate-200">{pref.label}</span>
-							<span class="block text-[11px] text-slate-500">{pref.copy}</span>
+							<span class="block text-[12px] text-slate-500">{pref.copy}</span>
 						</span>
 					</label>
 				{/each}
 			</div>
 			<button class="guru-btn guru-btn-primary mt-4 w-full" onclick={savePrefs} disabled={busy}>{busy ? "Saving…" : "Save preferences"}</button>
-			<p class="mt-3 text-[11px] leading-relaxed text-slate-600">Announcements are only sent after a second administrator approves them.</p>
+			<p class="mt-3 text-[12px] leading-relaxed text-slate-600">Announcements are only sent after a second administrator approves them.</p>
 		</aside>
 	</div>
 {/if}

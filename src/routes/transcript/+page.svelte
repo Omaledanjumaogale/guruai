@@ -104,7 +104,7 @@
 	);
 </script>
 
-<PageHeader title="📖 Knowledge · Transcripts" blurb="YouTube video → searchable transcript with timestamps and optional AI summary. Harmonized from youtubetotranscript.com." />
+<PageHeader title="Knowledge · Transcripts" blurb="YouTube video → searchable transcript with timestamps and optional AI summary. Harmonized from youtubetotranscript.com." />
 
 <BrandBanner name="transcript" />
 
@@ -118,7 +118,7 @@
 			{#if busy}<span class="guru-spin h-4 w-4 rounded-full border-2 border-white/30 border-t-white"></span> Fetching…{:else}Get transcript{/if}
 		</button>
 	</form>
-	<p class="mt-2 text-[11px] text-slate-500">Fetches YouTube's public caption tracks. When YouTube withholds captions from a server, paste the transcript below — timestamps (.srt/.vtt) are detected automatically.</p>
+	<p class="mt-2 text-[12px] text-slate-500">Fetches YouTube's public caption tracks. When YouTube withholds captions from a server, paste the transcript below — timestamps (.srt/.vtt) are detected automatically.</p>
 </div>
 
 <div class="guru-card mb-4 p-5">
@@ -157,7 +157,7 @@
 					<li>
 						<button class="w-full rounded-lg px-3 py-2 text-left text-sm transition {activeId === t._id ? 'bg-indigo-500/20 text-indigo-100' : 'text-slate-300 hover:bg-white/5'}" onclick={() => (activeId = t._id)}>
 							<span class="line-clamp-1">{t.title}</span>
-							<span class="text-[10px] text-slate-500">{new Date(t.createdAt).toLocaleDateString()} · {t.language}</span>
+							<span class="text-[11px] text-slate-500">{new Date(t.createdAt).toLocaleDateString()} · {t.language}</span>
 						</button>
 					</li>
 				{/each}
@@ -187,14 +187,14 @@
 				{#if filteredSegments.length}
 					<ul class="space-y-2">
 						{#each filteredSegments as s (s.start)}
-							<li class="flex gap-3 text-[14px] leading-relaxed text-slate-300">
-								<span class="shrink-0 pt-0.5 font-mono text-[11px] text-indigo-300/80">{Math.floor(s.start / 60)}:{String(Math.floor(s.start % 60)).padStart(2, "0")}</span>
+							<li class="flex gap-3 text-[14.5px] leading-relaxed text-slate-300">
+								<span class="shrink-0 pt-0.5 font-mono text-[12px] text-indigo-300/80">{Math.floor(s.start / 60)}:{String(Math.floor(s.start % 60)).padStart(2, "0")}</span>
 								<p>{s.text}</p>
 							</li>
 						{/each}
 					</ul>
 				{:else}
-					<p class="whitespace-pre-wrap text-[14px] leading-relaxed text-slate-300">{active.content}</p>
+					<p class="whitespace-pre-wrap text-[14.5px] leading-relaxed text-slate-300">{active.content}</p>
 				{/if}
 			</div>
 		{:else}

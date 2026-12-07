@@ -81,19 +81,19 @@
 	<title>Security · Guru AI</title>
 </svelte:head>
 
-<PageHeader eyebrow="Account" title="🔐 Security" blurb="Sessions, identity links and the security events tied to your account. You stay in control of every device.">
+<PageHeader eyebrow="Account" title="Security" blurb="Sessions, identity links and the security events tied to your account. You stay in control of every device.">
 	<a class="guru-btn guru-btn-ghost" href="/hub"><Icon name="hub" size={14} /> E-WIN identity</a>
 </PageHeader>
 
 {#if !$session}
 	<div class="guru-card p-8 text-center">
 		<h2 class="text-lg font-extrabold text-[var(--ink)]">Sign in to review security</h2>
-		<p class="mt-2 text-[12.5px] text-[var(--muted)]">Sessions and events are scoped to your signed-in account.</p>
+		<p class="mt-2 text-[13px] text-[var(--muted)]">Sessions and events are scoped to your signed-in account.</p>
 		<a class="guru-btn guru-btn-primary mt-5" href="/login?next=/security">Sign in</a>
 	</div>
 {:else}
 	<div class="space-y-4">
-		{#if error}<div class="rounded-lg border border-[var(--line)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-[11.5px] text-[var(--accent)]" role="alert">{error}</div>{/if}
+		{#if error}<div class="rounded-lg border border-[var(--line)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-[12px] text-[var(--accent)]" role="alert">{error}</div>{/if}
 
 		<section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 			{#each [
@@ -105,9 +105,9 @@
 				<div class="guru-card px-4 py-4">
 					<div class="flex items-center justify-between">
 						<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--muted)]"><Icon name={stat.icon} size={15} /></span>
-						<span class="guru-chip !py-0.5 !text-[8px] {stat.tone === 'green' ? 'guru-chip-green' : stat.tone === 'sky' ? 'guru-chip-sky' : ''}">{stat.label}</span>
+						<span class="guru-chip !py-0.5 !text-[11px] {stat.tone === 'green' ? 'guru-chip-green' : stat.tone === 'sky' ? 'guru-chip-sky' : ''}">{stat.label}</span>
 					</div>
-					<p class="mt-3 truncate text-[19px] font-extrabold tracking-tight text-[var(--ink)]">{stat.value}</p>
+					<p class="mt-3 truncate text-[20px] font-extrabold tracking-tight text-[var(--ink)]">{stat.value}</p>
 				</div>
 			{/each}
 		</section>
@@ -115,20 +115,20 @@
 		<div class="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
 			<section class="guru-card p-5">
 				<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-					<h2 class="text-[14px] font-extrabold tracking-tight text-[var(--ink)]">Devices &amp; sessions</h2>
+					<h2 class="text-[14.5px] font-extrabold tracking-tight text-[var(--ink)]">Devices &amp; sessions</h2>
 					{#if sessions && sessions.length > 1}
 						{#if confirmingAll}
-							<span class="flex items-center gap-1.5 text-[10px]">
-								<button class="guru-btn guru-btn-ghost !px-2 !py-1 !text-[10px]" onclick={revokeOthers} disabled={busy === "all"}>Confirm</button>
-								<button class="guru-btn guru-btn-ghost !px-2 !py-1 !text-[10px]" onclick={() => (confirmingAll = false)}>Cancel</button>
+							<span class="flex items-center gap-1.5 text-[11px]">
+								<button class="guru-btn guru-btn-ghost !px-2 !py-1 !text-[11px]" onclick={revokeOthers} disabled={busy === "all"}>Confirm</button>
+								<button class="guru-btn guru-btn-ghost !px-2 !py-1 !text-[11px]" onclick={() => (confirmingAll = false)}>Cancel</button>
 							</span>
 						{:else}
-							<button class="text-[10.5px] font-semibold text-[var(--accent)] hover:underline" onclick={() => (confirmingAll = true)}>End all other sessions</button>
+							<button class="text-[11px] font-semibold text-[var(--accent)] hover:underline" onclick={() => (confirmingAll = true)}>End all other sessions</button>
 						{/if}
 					{/if}
 				</div>
 				{#if sessions === null}
-					<p class="py-4 text-[12px] text-[var(--muted)]">Loading sessions…</p>
+					<p class="py-4 text-[13px] text-[var(--muted)]">Loading sessions…</p>
 				{:else}
 					<ul class="divide-y divide-[var(--line)]">
 						{#each sessions as s (s.id)}
@@ -136,16 +136,16 @@
 								<div class="flex items-start gap-2.5">
 									<span class="mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg {s.current ? 'bg-[var(--green-soft)] text-[var(--green)]' : 'bg-[var(--surface-2)] text-[var(--muted)]'}"><Icon name="security" size={13} /></span>
 									<div>
-										<p class="text-[11.5px] font-bold text-[var(--ink)]">
-											{s.current ? "This device" : "Session"} <span class="font-mono text-[9.5px] font-normal text-[var(--muted)]">…{String(s.id).replace(/[^a-z0-9]/gi, "").slice(-6)}</span>
+										<p class="text-[12px] font-bold text-[var(--ink)]">
+											{s.current ? "This device" : "Session"} <span class="font-mono text-[11px] font-normal text-[var(--muted)]">…{String(s.id).replace(/[^a-z0-9]/gi, "").slice(-6)}</span>
 										</p>
-										<p class="mt-0.5 text-[10px] text-[var(--muted)]">Started {when(s.createdAt)} · expires in {daysLeft(s.expiresAt)} day{daysLeft(s.expiresAt) === 1 ? "" : "s"}</p>
+										<p class="mt-0.5 text-[11px] text-[var(--muted)]">Started {when(s.createdAt)} · expires in {daysLeft(s.expiresAt)} day{daysLeft(s.expiresAt) === 1 ? "" : "s"}</p>
 									</div>
 								</div>
 								{#if s.current}
-									<span class="guru-chip guru-chip-green !py-0.5 !text-[8px]">Current</span>
+									<span class="guru-chip guru-chip-green !py-0.5 !text-[11px]">Current</span>
 								{:else}
-									<button class="rounded-md border border-[var(--line)] px-2 py-1 text-[10px] font-semibold text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]" onclick={() => revoke(s.id)} disabled={busy === s.id}>
+									<button class="rounded-md border border-[var(--line)] px-2 py-1 text-[11px] font-semibold text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]" onclick={() => revoke(s.id)} disabled={busy === s.id}>
 										{busy === s.id ? "Ending…" : "End session"}
 									</button>
 								{/if}
@@ -153,33 +153,33 @@
 						{/each}
 					</ul>
 				{/if}
-				<button class="mt-4 text-[10.5px] font-semibold text-[var(--muted)] hover:text-[var(--ink)]" onclick={signOutNow}>Sign out of this device →</button>
+				<button class="mt-4 text-[11px] font-semibold text-[var(--muted)] hover:text-[var(--ink)]" onclick={signOutNow}>Sign out of this device →</button>
 			</section>
 
 			<section class="guru-card p-5">
-				<h2 class="text-[14px] font-extrabold tracking-tight text-[var(--ink)]">Credentials</h2>
-				<dl class="mt-3 space-y-2.5 text-[11.5px]">
+				<h2 class="text-[14.5px] font-extrabold tracking-tight text-[var(--ink)]">Credentials</h2>
+				<dl class="mt-3 space-y-2.5 text-[12px]">
 					<div class="flex items-center justify-between gap-3"><dt class="text-[var(--muted)]">Email</dt><dd class="truncate font-semibold text-[var(--ink)]">{$account?.email}</dd></div>
 					<div class="flex items-center justify-between gap-3"><dt class="text-[var(--muted)]">Sign-in method</dt><dd class="font-semibold capitalize text-[var(--ink)]">{$account?.provider}</dd></div>
 					<div class="flex items-center justify-between gap-3"><dt class="text-[var(--muted)]">E-WIN hub</dt><dd class="font-semibold {hub?.connected ? 'text-[var(--green)]' : 'text-[var(--muted)]'}">{hub?.connected ? "Linked" : "Not linked"}</dd></div>
 					<div class="flex items-center justify-between gap-3"><dt class="text-[var(--muted)]">Hub email</dt><dd class="truncate font-semibold text-[var(--ink)]">{hub?.hubEmail ?? "—"}</dd></div>
 				</dl>
-				<p class="mt-3 border-t border-[var(--line)] pt-3 text-[10.5px] leading-relaxed text-[var(--muted)]">
+				<p class="mt-3 border-t border-[var(--line)] pt-3 text-[11px] leading-relaxed text-[var(--muted)]">
 					{hub?.connected
 						? "Your password is verified and owned by the E-WIN central hub. Guru AI stores only a salted local hash after hub confirmation."
 						: "This account signs in with its local Guru AI password. Connect the hub to use one identity across the ecosystem."}
 				</p>
-				<a class="mt-3 inline-flex text-[10.5px] font-semibold text-[var(--sky)] hover:underline" href="/hub">{hub?.connected ? "Manage hub link" : "Connect E-WIN Hub"} →</a>
+				<a class="mt-3 inline-flex text-[11px] font-semibold text-[var(--sky)] hover:underline" href="/hub">{hub?.connected ? "Manage hub link" : "Connect E-WIN Hub"} →</a>
 			</section>
 		</div>
 
 		<section class="guru-card p-5">
 			<div class="mb-3 flex items-center justify-between">
-				<h2 class="text-[14px] font-extrabold tracking-tight text-[var(--ink)]">Security activity</h2>
-				<span class="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Last 20 events</span>
+				<h2 class="text-[14.5px] font-extrabold tracking-tight text-[var(--ink)]">Security activity</h2>
+				<span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Last 20 events</span>
 			</div>
 			{#if !audit || audit.length === 0}
-				<p class="py-3 text-[12px] text-[var(--muted)]">No security events recorded yet.</p>
+				<p class="py-3 text-[13px] text-[var(--muted)]">No security events recorded yet.</p>
 			{:else}
 				<ul class="divide-y divide-[var(--line)]">
 					{#each audit as event (event._id)}
@@ -187,11 +187,11 @@
 							<div class="flex min-w-0 items-center gap-2.5">
 								<span class="h-1.5 w-1.5 shrink-0 rounded-full {event.outcome === 'success' ? 'bg-[var(--green)]' : 'bg-[var(--accent)]'}"></span>
 								<div class="min-w-0">
-									<p class="truncate text-[11.5px] font-semibold text-[var(--ink)]">{labelFor(event.action)}</p>
-									{#if event.detail}<p class="truncate text-[10px] text-[var(--muted)]">{event.detail}</p>{/if}
+									<p class="truncate text-[12px] font-semibold text-[var(--ink)]">{labelFor(event.action)}</p>
+									{#if event.detail}<p class="truncate text-[11px] text-[var(--muted)]">{event.detail}</p>{/if}
 								</div>
 							</div>
-							<span class="shrink-0 text-[9.5px] text-[var(--muted)]">{when(event.at)}</span>
+							<span class="shrink-0 text-[11px] text-[var(--muted)]">{when(event.at)}</span>
 						</li>
 					{/each}
 				</ul>

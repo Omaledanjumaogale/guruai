@@ -177,7 +177,7 @@
 	}
 </script>
 
-<PageHeader title="💻 Convert" blurb="A full conversion toolbox that runs entirely in your browser — fast, private, no uploads. Harmonized from FreeConvert." />
+<PageHeader title="Convert" blurb="A full conversion toolbox that runs entirely in your browser — fast, private, no uploads. Harmonized from FreeConvert." />
 
 <div class="grid gap-4 lg:grid-cols-[240px_1fr]">
 	<nav class="guru-card h-fit p-3">
@@ -186,7 +186,7 @@
 				<span>{t.icon}</span>
 				<div>
 					<p class="font-medium">{t.label}</p>
-					<p class="text-[10px] text-slate-500">{t.blurb}</p>
+					<p class="text-[11px] text-slate-500">{t.blurb}</p>
 				</div>
 			</button>
 		{/each}
@@ -220,7 +220,7 @@
 			<div class="grid gap-4 lg:grid-cols-2">
 				<div>
 					<label class="guru-label" for="in">Input</label>
-					<textarea id="in" class="guru-input min-h-[300px] font-mono text-[13px]" bind:value={input} placeholder={tool === "md" ? "# Heading\n\nSome **bold** text" : "Paste input here…"}></textarea>
+					<textarea id="in" class="guru-input min-h-[300px] font-mono text-[13.5px]" bind:value={input} placeholder={tool === "md" ? "# Heading\n\nSome **bold** text" : "Paste input here…"}></textarea>
 				</div>
 				<div>
 					<div class="flex items-center justify-between">
@@ -229,7 +229,7 @@
 							<button class="guru-btn guru-btn-ghost !px-2.5 !py-1 text-xs" onclick={() => navigator.clipboard.writeText(output)}>Copy</button>
 						{/if}
 					</div>
-					<textarea id="out2" class="guru-input min-h-[300px] font-mono text-[13px]" readonly value={output} placeholder="Output appears here…"></textarea>
+					<textarea id="out2" class="guru-input min-h-[300px] font-mono text-[13.5px]" readonly value={output} placeholder="Output appears here…"></textarea>
 				</div>
 			</div>
 			<button class="guru-btn guru-btn-primary mt-4" disabled={!input.trim()} onclick={convert}>Convert</button>

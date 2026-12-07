@@ -73,7 +73,7 @@
 	}
 </script>
 
-<PageHeader title="📥 Inbox" blurb="A private line to the Guru AI team. Only you and the people in the thread can read it.">
+<PageHeader title="Inbox" blurb="A private line to the Guru AI team. Only you and the people in the thread can read it.">
 	{#if $session}<button class="guru-btn guru-btn-primary" onclick={() => (composing = !composing)}>＋ New conversation</button>{/if}
 </PageHeader>
 
@@ -114,8 +114,8 @@
 									<span class="truncate text-sm font-medium text-slate-200">{c.subject}</span>
 									{#if c.unread}<span class="h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" aria-label="Unread"></span>{/if}
 								</div>
-								<p class="truncate text-[11px] text-slate-500">{c.preview || "No messages yet"}</p>
-								<p class="mt-0.5 text-[10px] uppercase tracking-wider text-slate-600">{c.status} · {new Date(c.lastMessageAt).toLocaleDateString()}</p>
+								<p class="truncate text-[12px] text-slate-500">{c.preview || "No messages yet"}</p>
+								<p class="mt-0.5 text-[11px] uppercase tracking-wider text-slate-600">{c.status} · {new Date(c.lastMessageAt).toLocaleDateString()}</p>
 							</button>
 						</li>
 					{/each}
@@ -136,17 +136,17 @@
 				<header class="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-3">
 					<div>
 						<h2 class="text-sm font-semibold text-white">{thread.conversation.subject}</h2>
-						<p class="text-[11px] text-slate-500">{thread.conversation.status} · opened {new Date(thread.conversation.createdAt).toLocaleDateString()}</p>
+						<p class="text-[12px] text-slate-500">{thread.conversation.status} · opened {new Date(thread.conversation.createdAt).toLocaleDateString()}</p>
 					</div>
 					{#if thread.conversation.status !== "closed"}
-						<button class="text-[11px] text-slate-400 hover:text-rose-300" onclick={closeConversation} disabled={busy}>Close conversation</button>
+						<button class="text-[12px] text-slate-400 hover:text-rose-300" onclick={closeConversation} disabled={busy}>Close conversation</button>
 					{/if}
 				</header>
 				<div class="mt-3 flex-1 space-y-3 overflow-y-auto">
 					{#each thread.messages as message (message._id)}
 						<div class="flex {message.senderId === thread.meId ? 'justify-end' : 'justify-start'}">
 							<div class="max-w-[85%] rounded-xl px-3 py-2 text-sm {message.senderId === thread.meId ? 'bg-indigo-500/20 text-indigo-50' : 'bg-white/[0.04] text-slate-200'}">
-								<p class="mb-0.5 text-[10px] uppercase tracking-wider text-slate-500">{message.senderLabel} · {new Date(message.createdAt).toLocaleTimeString()}</p>
+								<p class="mb-0.5 text-[11px] uppercase tracking-wider text-slate-500">{message.senderLabel} · {new Date(message.createdAt).toLocaleTimeString()}</p>
 								<p class="whitespace-pre-wrap leading-relaxed">{message.body}</p>
 							</div>
 						</div>

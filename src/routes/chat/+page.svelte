@@ -92,7 +92,7 @@
 
 {#snippet codeaction(code: string)}<CopyButton text={code} />{/snippet}
 
-<PageHeader title="💬 Chat" blurb="Multi-model AI chat. Leave the engine on Auto and GuruRoute sends each message to the best connector for the job.">
+<PageHeader title="Chat" blurb="Multi-model AI chat. Leave the engine on Auto and GuruRoute sends each message to the best connector for the job.">
 	<button class="guru-btn guru-btn-primary" onclick={() => newChat()}>＋ New chat</button>
 </PageHeader>
 
@@ -102,7 +102,7 @@
 	<!-- chat list -->
 	<aside class="guru-card max-h-[70vh] overflow-y-auto p-3">
 		<div class="mb-2 flex items-center justify-between px-1">
-			<h2 class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">History</h2>
+			<h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">History</h2>
 			{#if currentChat}
 				<div class="flex gap-1">
 					<button class="rounded p-1 text-xs text-[var(--muted)] transition hover:text-[var(--ink)]" title="Pin" onclick={() => act("pin")}>{currentChat.pinned ? "★" : "☆"}</button>
@@ -117,13 +117,13 @@
 					<li>
 						<button class="w-full rounded-lg px-3 py-2 text-left text-sm transition {activeChat === c._id ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-soft)] hover:bg-[var(--surface-2)]'}" onclick={() => (activeChat = c._id)}>
 							<span class="line-clamp-1">{c.pinned ? "★ " : ""}{c.title}</span>
-							<span class="text-[10px] text-[var(--muted)]">{c.provider}:{c.model}</span>
+							<span class="text-[11px] text-[var(--muted)]">{c.provider}:{c.model}</span>
 						</button>
 					</li>
 				{/each}
 			</ul>
 		{:else}
-			<p class="px-1 py-4 text-[12.5px] leading-relaxed text-[var(--muted)]">No chats yet. Start one — history is saved to your workspace.</p>
+			<p class="px-1 py-4 text-[13px] leading-relaxed text-[var(--muted)]">No chats yet. Start one — history is saved to your workspace.</p>
 		{/if}
 	</aside>
 
@@ -132,9 +132,9 @@
 		<div class="flex items-center justify-between gap-2 border-b border-[var(--line)] px-4 py-2.5">
 			<div class="flex items-center gap-2">
 				<select class="guru-input !w-auto !max-w-full !min-w-0 !py-1 text-xs" bind:value={pickerMode} aria-label="Model selector">
-					<option value="agent">🤖 AI Agent (auto-pick)</option>
-					<option value="auto">⚡ GuruRoute Auto</option>
-					<option value="manual">🎯 My model</option>
+					<option value="agent">AI Agent (auto-pick)</option>
+					<option value="auto">GuruRoute Auto</option>
+					<option value="manual">My model</option>
 				</select>
 				{#if pickerMode === "manual"}
 					<select class="guru-input !w-auto !py-1 text-xs" bind:value={manualProvider}>
@@ -149,7 +149,7 @@
 					</select>
 				{/if}
 			</div>
-			<span class="text-[10px] text-[var(--muted)]">{connectors ? `${connectors.length} connector(s) ready` : ""}</span>
+			<span class="text-[11px] text-[var(--muted)]">{connectors ? `${connectors.length} connector(s) ready` : ""}</span>
 		</div>
 
 		<div class="flex-1 space-y-3 overflow-y-auto p-4">
@@ -157,7 +157,7 @@
 				<div class="flex h-full flex-col items-center justify-center gap-2 text-center">
 					<div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface-2)]"><Logo size={38} wordmark={false} /></div>
 					<p class="mt-1 text-lg font-extrabold tracking-tight text-[var(--ink)]">Ask Guru anything</p>
-					<p class="max-w-sm text-[12.5px] leading-relaxed text-[var(--muted)]">Chat, code, analyse, plan — GuruRoute picks the strongest model you have connected for every message.</p>
+					<p class="max-w-sm text-[13px] leading-relaxed text-[var(--muted)]">Chat, code, analyse, plan — GuruRoute picks the strongest model you have connected for every message.</p>
 				</div>
 			{:else}
 				{#each messages as m (m._id)}
@@ -166,11 +166,11 @@
 							{#if m.role === "system"}
 								<p class="text-xs text-amber-200">{m.content}</p>
 							{:else if m.role === "user"}
-								<p class="whitespace-pre-wrap text-[14px] leading-relaxed text-white">{m.content}</p>
+								<p class="whitespace-pre-wrap text-[14.5px] leading-relaxed text-white">{m.content}</p>
 							{:else}
 								<MarkdownLite content={m.content} codeaction={codeaction} />
 								<div class="mt-1 flex items-center justify-end gap-2">
-									<span class="text-[10px] text-[var(--muted)]">{m.model ?? ""}</span>
+									<span class="text-[11px] text-[var(--muted)]">{m.model ?? ""}</span>
 								</div>
 							{/if}
 						</div>

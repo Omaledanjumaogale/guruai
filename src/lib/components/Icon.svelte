@@ -17,6 +17,7 @@
 		transcript: '<path d="M5 4.2h11l3 3v12.6H5z"/><path d="M8.2 9h7.6M8.2 12.6h7.6M8.2 16.2h4.8"/>',
 		notes: '<path d="M5 4.5h9.5L20 10v9.5H5z"/><path d="M14.2 4.5V10H20M8.2 13.2h7.6M8.2 16.2h5.2"/>',
 		agents: '<circle cx="12" cy="5.2" r="2.2"/><circle cx="5" cy="17.4" r="2.2"/><circle cx="19" cy="17.4" r="2.2"/><path d="m10.8 7.2-4 8.2M13.2 7.2l4 8.2M7.2 17.4h9.6"/>',
+		bot: '<rect x="4" y="7.4" width="16" height="12.2" rx="3.2"/><path d="M12 3.4v4M8.4 12.2h.01M15.6 12.2h.01M9 16h6"/><path d="M1.8 12v3M22.2 12v3"/>',
 		"reverse-api": '<path d="m8.5 7.5-4 4.5 4 4.5M15.5 7.5l4 4.5-4 4.5M13.2 4.5l-2.4 15"/>',
 		connectors: '<path d="M9 3.5v5M15 3.5v5M7 8.5h10v2.2a5 5 0 0 1-10 0zM12 15.7v4.8"/>',
 		models: '<path d="m12 3 8.5 4.7L12 12.4 3.5 7.7z"/><path d="m4 12 8 4.4 8-4.4M4 16.2l8 4.4 8-4.4"/>',

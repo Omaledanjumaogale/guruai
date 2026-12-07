@@ -60,7 +60,7 @@
 	}
 </script>
 
-<PageHeader title="🤖 Agent roster" blurb="Chain AI steps into repeatable workflows — research → write → humanize → save. Harmonized from Lindy's agent workspace.">
+<PageHeader eyebrow="Automation" title="Agents" blurb="Chain AI steps into repeatable workflows — research → write → humanize → save. Harmonized from Lindy's agent workspace.">
 	<button class="guru-btn guru-btn-primary" onclick={() => (builderOpen = true)}>＋ New agent</button>
 </PageHeader>
 
@@ -85,7 +85,7 @@
 				</div>
 				<div class="mt-3 flex flex-wrap gap-1.5">
 					{#each a.steps as s (s.id)}
-						<span class="rounded-full bg-ink-850/80 px-2.5 py-1 text-[11px] text-slate-300">
+						<span class="rounded-full bg-ink-850/80 px-2.5 py-1 text-[12px] text-slate-300">
 							{STEP_TYPES.find((t) => t.type === s.type)?.label ?? s.type} · {s.name}
 						</span>
 					{/each}
@@ -93,7 +93,7 @@
 				{#if runs?.filter((r: any) => r.agentId === a._id).length}
 					<ul class="mt-3 space-y-1 border-t border-indigo-500/10 pt-2">
 						{#each runs.filter((r: any) => r.agentId === a._id).slice(0, 3) as r (r._id)}
-							<li class="flex items-center justify-between text-[11px] text-slate-500">
+							<li class="flex items-center justify-between text-[12px] text-slate-500">
 								<span>{new Date(r.startedAt).toLocaleString()} · {r.log.length} steps</span>
 								<StatusDot status={r.status} />
 							</li>
@@ -117,7 +117,7 @@
 					</summary>
 					<ul class="mt-2 space-y-1.5">
 						{#each r.log as entry (entry.stepId + entry.at)}
-							<li class="text-[12px] leading-relaxed">
+							<li class="text-[13px] leading-relaxed">
 								<span class={entry.status === "ok" ? "text-emerald-400" : "text-rose-400"}>{entry.status === "ok" ? "✔" : "✖"}</span>
 								<strong class="text-slate-300">{entry.stepName}</strong>
 								{#if entry.output}
@@ -133,7 +133,7 @@
 			{/each}
 		{/if}
 		{#if activeRun}
-			<p class="text-[11px] text-indigo-300">Latest run {activeRun.slice(-6)} — status updates live.</p>
+			<p class="text-[12px] text-indigo-300">Latest run {activeRun.slice(-6)} — status updates live.</p>
 		{/if}
 	</aside>
 </div>

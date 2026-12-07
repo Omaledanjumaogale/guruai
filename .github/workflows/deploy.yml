@@ -34,12 +34,10 @@ jobs:
           curl -fsS -o /dev/null -w "manifest: %{http_code}\n" https://guruai.ewinproject.org/manifest.webmanifest
           # Every key route must return real HTML (a static shell), never a
           # plain-text "Not Found" — proves page loads bypass Workers entirely.
-          for route in / /chat /login /admin /tools /wallet; do
+          for route in / /chat /login /home /hub /team /admin /tools /wallet; do
             body=$(curl -fsS "https://guruai.ewinproject.org${route}")
             case "$body" in
               *"<!doctype html>"*) echo "route ${route}: HTML shell OK" ;;
               *) echo "::error::route ${route} did not return an HTML shell"; exit 1 ;;
             esac
           done
-          curl -fsS -o /dev/null -w "convex-site: %{http_code}\n" https://brave-bullfrog-719.eu-west-1.convex.site/health || \
-            echo "::warning::Convex backend health failed (plan limits?)"

@@ -36,7 +36,7 @@
 	}
 </script>
 
-<PageHeader title="🔧 Tools" blurb="The model grid from deepai.org/apis, harmonized into your workspace — every tool runs through GuruRoute's connected engines." />
+<PageHeader title="Tools" blurb="The model grid from deepai.org/apis, harmonized into your workspace — every tool runs through GuruRoute's connected engines." />
 
 <div class="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
 	{#each MODELS as m (m.id)}
@@ -44,7 +44,7 @@
 			<span class="text-lg text-indigo-300">{m.icon}</span>
 			<div>
 				<p class="text-sm font-semibold text-slate-100">{m.name}</p>
-				<p class="text-[11px] leading-snug text-slate-500">{m.blurb}</p>
+				<p class="text-[12px] leading-snug text-slate-500">{m.blurb}</p>
 			</div>
 		</button>
 	{/each}
@@ -61,7 +61,7 @@
 	<div class="guru-card p-5">
 		<p class="guru-label">Result</p>
 		{#if output}
-			<div class="min-h-[220px] whitespace-pre-wrap rounded-lg bg-ink-950/60 p-3 text-[14px] leading-relaxed text-slate-200">{output}</div>
+			<div class="min-h-[220px] whitespace-pre-wrap rounded-lg bg-ink-950/60 p-3 text-[14.5px] leading-relaxed text-slate-200">{output}</div>
 		{:else}
 			<div class="flex min-h-[220px] items-center justify-center rounded-lg bg-ink-950/60 text-sm text-slate-500">Output appears here.</div>
 		{/if}

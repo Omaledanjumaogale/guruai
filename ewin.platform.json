@@ -70,7 +70,7 @@
       "enabled": false
     }
   ],
-  "sync": {
+  "ecosystem":{"neighbours":[{"platformId":"gurubot","name":"GuruBot","siteUrl":"https://gurubot.ewinproject.org","healthUrl":"https://gurubot.ewinproject.org/api/health","mode":"link-and-health-probe"}]},"sync": {
     "heartbeatUrl": null,
     "eventEndpoint": null,
     "inboundWebhook": null,

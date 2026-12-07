@@ -1,6 +1,6 @@
 # Guru AI ecosystem upgrade — baseline, access matrix and integration record
 
-Date: 27 November 2026  
+Date: 27 November 2026 · last harmonized 6 December 2026  
 Scope: existing Guru AI application in this repository, deployed at `https://guruai.ewinproject.org`  
 Production backend: Convex `brave-bullfrog-719`  
 Central hub: `https://ewinproject.org` / Better Auth on `affable-dragon-883`
@@ -59,9 +59,11 @@ Admin console tabs: overview, accounts, roles, broadcasts, messages, audit and d
 1. **Global header controls** — visible Home, theme toggle, notifications, profile and a single protected mode switch. The switch is rendered only for `$account.role === "admin"`, which is populated from the server-verified session. The console itself still honours granular RBAC for managers.
 2. **Admin/User view switch** — `/admin` changes to `User view` and returns to `/home`; no admin links are injected into the user DOM for non-admins.
 3. **Subscription page theme repair** — replaced hard-coded dark Tailwind colours with semantic theme tokens so the light theme works.
-4. **Live hub probe** — authenticated `hub.probe` action performs a real HTTP `/health` check with a six-second timeout. The UI reports the actual status code and latency; it does not claim synchronization.
+4. **Live hub probe** — authenticated `hub.probe` action calls the hub's Better Auth liveness route (`/api/auth/ok`) with an eight-second timeout. `/health` is not served by the hub's Convex site and previously hung. The UI reports the actual status code and latency; it does not claim synchronization.
 5. **Production data cleanup** — removed the synthetic demo fallback from the Convex bridge and deleted the demo production account. Empty states now remain empty instead of showing fake records.
-6. **Platform manifest** — `ewin.platform.json` records the canonical identity contract and explicitly marks billing as not cut over.
+6. **Platform manifest** — `ewin.platform.json` records the canonical identity contract, the GuruBot neighbour and explicitly marks billing as not cut over.
+7. **GuruBot connection** — the authenticated `ecosystem.gurubot` action probes GuruBot's public `GET /api/health` (eight-second timeout) and the `/hub` page renders its live state, version, provider/channel coverage and latency. GuruBot remains a separate deployment with its own identity and data; Guru AI links to it and never proxies its records.
+8. **Interface harmonization** — removed duplicate emoji/line-icon pairs from navigation, breadcrumbs and page titles; normalized the type scale to an 11px metadata floor, 12px labels, 13–14.5px body and 28–32px page titles; renamed the human directory to Team (the AI workflow page keeps Agents); simplified dashboard stat cards and the mobile header.
 
 ## 4. Integration gap report (central hub)
 
@@ -75,7 +77,7 @@ Admin console tabs: overview, accounts, roles, broadcasts, messages, audit and d
 | Platform registry | Partial | Local manifest created; central registry and `config/application-repositories.json` do not contain Guru AI |
 | Signed event stream / heartbeat | Blocked | No central service key or event endpoint is provisioned; `ewin.platform.json` deliberately has no heartbeat URL |
 | Central AI model registry | Blocked | The central repository exposes no model-registry or gateway API. GuruRoute remains a local, provider-key-based router |
-| GuruBot | Not implemented | No official GuruBot interface, credentials or contract was supplied; no speculative integration was added |
+| GuruBot | Link + health probe implemented | Public `GET https://gurubot.ewinproject.org/api/health` returns `{ ok, data: { status, version, checks, providers, channels } }`; `ecosystem.gurubot` verifies the signed-in Guru AI session before probing. No GuruBot data is proxied and no shared session is created |
 | Marketplace/escrow | Not applicable | Guru AI has no gig, bounty, squad or escrow workflow in this repository |
 | Cloudflare Code Mode | Evaluated, no-go | See [ADR-001](ADR-001-cloudflare-code-mode.md) |
 
