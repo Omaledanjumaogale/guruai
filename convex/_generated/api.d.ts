@@ -21,6 +21,7 @@ import type * as authz from "../authz.js";
 import type * as chats from "../chats.js";
 import type * as codegen from "../codegen.js";
 import type * as connectors from "../connectors.js";
+import type * as ecosystem from "../ecosystem.js";
 import type * as email from "../email.js";
 import type * as entitlements from "../entitlements.js";
 import type * as extractor from "../extractor.js";
@@ -73,6 +74,7 @@ declare const fullApi: ApiFromModules<{
   chats: typeof chats;
   codegen: typeof codegen;
   connectors: typeof connectors;
+  ecosystem: typeof ecosystem;
   email: typeof email;
   entitlements: typeof entitlements;
   extractor: typeof extractor;
