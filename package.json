@@ -2,7 +2,7 @@
   "name": "guru-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "Guru AI — the harmonized enterprise AI workspace with role-based access, private support messaging, announcements and a premium visual experience.",
+  "description": "Guru AI \u2014 the harmonized enterprise AI workspace with role-based access, private support messaging, announcements and a premium visual experience.",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
@@ -44,5 +44,9 @@
     "@fontsource/dm-serif-display": "^5.3.0",
     "convex": "^1.24.0",
     "web-push": "^4.0.0"
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "undici": "^7.30.1"
   }
 }
