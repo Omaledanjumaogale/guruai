@@ -14,7 +14,7 @@ export default defineConfig({
 		}), // The app is a client-rendered SPA. The skip link targets #main, which is
 		// mounted during hydration, so prerender cannot see it; the fallback shell
 		// is authoritative for every route.
-		prerender: { handleMissingId: "ignore" } })],
+		prerender: { handleMissingId: "ignore" }, alias: { $lib: "./src/lib" } })],
 	build: {
 		target: "es2022"
 	},
