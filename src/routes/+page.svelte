@@ -320,6 +320,10 @@
 					<span class="guru-chip guru-chip-sky !py-0.5 !text-[11px]">E-WIN identity</span>
 					<span class="guru-chip !py-0.5 !text-[11px]">Installable PWA</span>
 				</div>
+				<a href="https://chat.whatsapp.com/JHiVYQZQoxq3CMN3i39fPZ?s=cl&p=a&iam=2" target="_blank" rel="noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1faa55] px-4 py-2 text-[12px] font-bold text-white shadow-lg shadow-black/10 transition hover:bg-[#178a46]">
+					<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1a8.3 8.3 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 5 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.3-.7.3-1.2.2-1.4-.1-.2-.3-.3-.6-.4ZM12 21.8a9.8 9.8 0 0 1-5.6-1.6l-1.8 1.2.5-2.1A9.8 9.8 0 1 1 12 21.8ZM12 .2a10.2 10.2 0 0 1 8.9 15.2L23.5 22l-7-1.8A10.2 10.2 0 0 1 12 .2Z" transform="scale(1.02) translate(-0.2 -0.2)"/></svg>
+					Join the E-WIN Project community on WhatsApp
+				</a>
 			</div>
 			<nav class="grid grid-cols-2 gap-x-12 gap-y-2 text-[12px] text-[var(--muted)] sm:grid-cols-3" aria-label="Footer">
 				<a class="hover:text-[var(--ink)]" href="/home">Dashboard</a>
