@@ -29,7 +29,8 @@ const DEFAULT_BASES: Record<string, string> = {
 	deepai: "https://api.deepai.org",
 	anthropic: "https://api.anthropic.com",
 	gemini: "https://generativelanguage.googleapis.com",
-	agnes: "https://apihub.agnes-ai.com/v1"
+	agnes: "https://apihub.agnes-ai.com/v1",
+	opencode: "https://opencode.ai/zen/v1"
 };
 
 /**
@@ -40,6 +41,18 @@ const DEFAULT_BASES: Record<string, string> = {
 export async function connectorOrEnv(ctx: any, workspaceId: string, provider: string): Promise<Connector | null> {
 	const c = await ctx.runQuery(internal.connectors.findForProvider, { workspaceId, provider });
 	if (c) return c as Connector;
+	// Free-first deployment engine: OpenCode Zen free models ($0) serve text
+	// before Agnes. Image/video/music still need provider-specific connectors.
+	if (process.env.OPENCODE_API_KEY && provider !== "deepai" && provider !== "music") {
+		return {
+			_id: "env:opencode" as any,
+			provider: "opencode",
+			label: "OpenCode Zen (deployment engine)",
+			baseUrl: process.env.OPENCODE_ZEN_BASE_URL || DEFAULT_BASES.opencode,
+			token: process.env.OPENCODE_API_KEY,
+			status: "ok"
+		};
+	}
 	// The deployment engine only serves text and the Agnes models — image/video/music
 	// need a provider-specific key, otherwise the request reaches a foreign API and 401s.
 	if (process.env.AGNES_AI_KEY && provider !== "deepai" && provider !== "music") {
@@ -80,6 +93,20 @@ async function mark(ctx: any, id: string, status: string, lastError?: string) {
 
 export async function chatWithConnector(conn: Connector, messages: ChatMsg[], model: string): Promise<{ text: string; tokens: number }> {
 	const base = (conn.baseUrl && conn.baseUrl.trim()) || DEFAULT_BASES[conn.provider] || DEFAULT_BASES.openai;
+	if (conn.provider === "opencode") {
+		// OpenCode Zen is OpenAI-compatible; foreign model ids fall back to a known free model.
+		const zenModel = /^(deepseek-|mimo-|qwen|minimax-|nemotron-|north-mini-|big-pickle)/.test(model || "") ? model : "deepseek-v4-flash-free";
+		const res = await fetch(`${base.replace(/\/$/, "")}/chat/completions`, {
+			method: "POST",
+			headers: { "content-type": "application/json", authorization: `Bearer ${conn.token}` },
+			body: JSON.stringify({ model: zenModel, messages, max_tokens: 4096 })
+		});
+		if (!res.ok) throw new ConvexError(`OpenCode Zen failed (${res.status}): ${(await res.text()).slice(0, 300)}`);
+		const data = await res.json();
+		const text = data.choices?.[0]?.message?.content ?? "";
+		if (!text.trim()) throw new ConvexError("The engine returned an empty answer — try again or pick another model.");
+		return { text, tokens: data.usage?.total_tokens ?? 0 };
+	}
 	if (conn.provider === "agnes") {
 		// Agnes AI hub is OpenAI-compatible. The hub only accepts its own model ids,
 		// so fall back to a known-good engine when the routed model is foreign.
